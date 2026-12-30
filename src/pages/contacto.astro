@@ -1,0 +1,65 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import ContactForm from '../components/ContactForm';
+import CopyEmailButton from '../components/CopyEmailButton';
+import LiveClock from '../components/LiveClock';
+import { personalInfo } from '../data';
+---
+<Layout title="Contacto — Flavio García Herrera">
+  <Navbar />
+  <main id="contenido" class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 space-y-6 pb-6">
+    <nav aria-label="Ruta de navegación" class="text-xs font-mono text-[#a39b8e]">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a href="/" data-astro-prefetch class="hover:text-paper transition-colors">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="text-paper font-medium" aria-current="page">Contacto</li>
+      </ol>
+    </nav>
+
+    <section class="bento-card hero-glow p-6 sm:p-8 flex items-center justify-between gap-6 reveal">
+      <div>
+        <p class="font-hand text-xl text-ochre leading-none mb-1">conversemos</p>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-paper">Hablemos</h1>
+        <p class="text-sm sm:text-base text-[#c4bcb0] mt-2 max-w-xl">
+          Disponible para proyectos de desarrollo web/móvil, integraciones de IA y colaboración en ingeniería de software.
+        </p>
+      </div>
+      <div class="hidden sm:block w-24 h-24 rounded-2xl bg-paper border-2 border-[#231f1c] overflow-hidden shrink-0 rotate-[3deg] shadow-[4px_4px_0_rgba(194,85,78,0.5)]">
+        <img
+          src={personalInfo.avatar}
+          alt="Avatar de Flavio"
+          onerror={`this.onerror=null;this.src='${personalInfo.photo}';`}
+          class="w-full h-full object-cover object-top"
+        />
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-7">
+        <ContactForm client:load email={personalInfo.email} />
+      </div>
+      <div class="lg:col-span-5 flex flex-col gap-4">
+        <div class="bento-card p-6 space-y-3">
+          <h2 class="text-sm font-bold text-paper">Correo directo</h2>
+          <p class="text-sm font-mono text-ochre break-all">{personalInfo.email}</p>
+          <CopyEmailButton client:load email={personalInfo.email} />
+        </div>
+        <div class="bento-card p-6 space-y-2.5 text-sm font-mono">
+          <h2 class="text-sm font-bold text-paper font-display mb-1">Perfiles</h2>
+          <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" class="block px-3.5 py-2.5 rounded-xl bg-paper/[0.03] border border-paper/12 hover:border-ochre/40 text-[#ded7ca] transition-colors">
+            GitHub · @Flavvgarcia ↗
+          </a>
+          <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" class="block px-3.5 py-2.5 rounded-xl bg-paper/[0.03] border border-paper/12 hover:border-ochre/40 text-[#ded7ca] transition-colors">
+            LinkedIn · Flavio García Herrera ↗
+          </a>
+        </div>
+        <div class="bento-card p-6 space-y-1">
+          <p class="text-xs font-mono text-[#a39b8e]">Ubicación</p>
+          <p class="text-sm font-semibold text-paper">{personalInfo.location}</p>
+          <p class="text-xs font-mono text-[#c4bcb0]">Hora local: <LiveClock client:load /></p>
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>

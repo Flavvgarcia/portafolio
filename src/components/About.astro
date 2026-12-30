@@ -1,0 +1,53 @@
+---
+import { personalInfo } from '../data';
+import AvatarSticker from './AvatarSticker';
+---
+<section class="bento-card hero-glow p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8 md:gap-12 reveal">
+  <span aria-hidden="true" class="absolute top-3 left-4 font-mono text-[10px] text-paper/30">+ cuaderno / v2026</span>
+  <span aria-hidden="true" class="absolute bottom-3 right-4 font-mono text-[10px] text-paper/30">{personalInfo.coords}</span>
+
+  <AvatarSticker
+    client:load
+    name={personalInfo.name}
+    avatarSrc={personalInfo.avatar}
+    photoSrc={personalInfo.photo}
+  />
+
+  <div class="flex-1 text-center md:text-left">
+    <p class="font-hand text-2xl text-ochre mb-1">
+      ¡Hola! Construyo software con cabeza y buen trazo
+    </p>
+    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-paper leading-[1.08]">
+      {personalInfo.name}
+    </h1>
+    <p class="font-mono text-xs sm:text-sm text-[#c4bcb0] mt-2.5 mb-4">
+      {personalInfo.title}
+    </p>
+    <p class="text-sm sm:text-[15px] text-[#d4ccc0] leading-relaxed max-w-xl mx-auto md:mx-0 mb-6">
+      {personalInfo.bio}
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+      <a
+        href="/proyectos"
+        data-astro-prefetch
+        class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-ochre hover:bg-[#f0c885] text-[#12110f] border border-[#231f1c] shadow-[3px_3px_0_rgba(194,85,78,0.65)] transition-transform hover:-translate-y-0.5"
+      >
+        Ver proyectos →
+      </a>
+      <a
+        href="#contacto"
+        class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-paper/20 bg-paper/5 hover:bg-paper/10 text-paper transition-colors"
+      >
+        Contactar
+      </a>
+      <a
+        href="/sobre-mi"
+        data-astro-prefetch
+        class="px-2 py-2 text-xs sm:text-sm font-medium text-[#c4bcb0] hover:text-ochre underline underline-offset-4 decoration-paper/25 transition-colors"
+      >
+        Sobre mí
+      </a>
+    </div>
+  </div>
+</section>

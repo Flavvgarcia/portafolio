@@ -1,0 +1,119 @@
+---
+import { personalInfo } from '../data';
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/proyectos', label: 'Proyectos', active: path.startsWith('/proyectos') },
+  { href: '/sobre-mi', label: 'Sobre mí', active: path.startsWith('/sobre-mi') },
+  { href: '/contacto', label: 'Contacto', active: path.startsWith('/contacto') }
+];
+---
+<header class="w-full max-w-[1160px] mx-auto px-4 sm:px-6 pt-5 pb-4" transition:name="main-nav">
+  <nav aria-label="Navegación principal" class="flex items-center justify-between gap-4 border-b border-dashed border-paper/15 pb-4">
+    <div class="flex items-center gap-3">
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="md:hidden p-1.5 rounded-lg border border-paper/15 text-paper cursor-pointer"
+        aria-label="Abrir menú"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+      <a href="/" data-astro-prefetch class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-full bg-paper border border-[#231f1c] overflow-hidden shrink-0 shadow-[2px_2px_0_rgba(194,85,78,0.55)] transition-transform group-hover:rotate-[-6deg]">
+          <img
+            src={personalInfo.avatar}
+            alt="Flavio"
+            onerror={`this.onerror=null;this.src='${personalInfo.photo}';`}
+            class="w-full h-full object-cover object-top"
+          />
+        </span>
+        <span class="font-display text-lg font-extrabold tracking-wide text-paper">
+          {personalInfo.shortName}<span class="text-crimson">.</span>
+        </span>
+      </a>
+      <span class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-paper/5 text-[#d4ccc0] border border-paper/15">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        {personalInfo.status}
+      </span>
+    </div>
+
+    <div class="hidden md:flex items-center gap-7 text-sm">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          data-astro-prefetch
+          aria-current={item.active ? 'page' : undefined}
+          class={
+            item.active
+              ? 'text-paper font-semibold border-b-2 border-ochre pb-0.5'
+              : 'text-[#c4bcb0] hover:text-paper transition-colors'
+          }
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+
+    <div class="flex items-center gap-2.5">
+      <button
+        id="cmd-trigger-btn"
+        type="button"
+        class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-paper/15 bg-paper/[0.03] hover:bg-paper/[0.08] text-[11px] font-mono text-[#c4bcb0] hover:text-paper transition-colors cursor-pointer"
+        aria-label="Abrir buscador rápido (Ctrl + K)"
+      >
+        <span>Buscar</span>
+        <kbd class="text-[10px] text-[#8f877b]">Ctrl K</kbd>
+      </button>
+      <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" class="text-[#c4bcb0] hover:text-paper transition-colors p-1" aria-label="GitHub">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.164 22 16.418 22 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd"></path>
+        </svg>
+      </a>
+      <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" class="text-[#c4bcb0] hover:text-paper transition-colors p-1" aria-label="LinkedIn">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="hidden md:hidden pt-3 pb-2 flex flex-col gap-1.5 text-sm border-b border-dashed border-paper/15">
+    <a href="/" class="py-1.5 text-[#c4bcb0] hover:text-paper">Inicio</a>
+    {nav.map((item) => (
+      <a
+        href={item.href}
+        aria-current={item.active ? 'page' : undefined}
+        class={item.active ? 'py-1.5 text-ochre font-medium' : 'py-1.5 text-[#c4bcb0] hover:text-paper'}
+      >
+        {item.label}
+      </a>
+    ))}
+  </div>
+
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        if (btn.dataset.menuBound !== '1') {
+          btn.dataset.menuBound = '1';
+          btn.addEventListener('click', () => {
+            const isHidden = menu.classList.toggle('hidden');
+            btn.setAttribute('aria-expanded', String(!isHidden));
+          });
+        }
+      }
+      const cmdBtn = document.getElementById('cmd-trigger-btn');
+      if (cmdBtn && cmdBtn.dataset.cmdBound !== '1') {
+        cmdBtn.dataset.cmdBound = '1';
+        cmdBtn.addEventListener('click', () => window.dispatchEvent(new CustomEvent('open-cmd-palette')));
+      }
+    });
+  </script>
+</header>

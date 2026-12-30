@@ -1,0 +1,258 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import ImageGallery from '../../components/ImageGallery';
+import { publishedProjects, type Project } from '../../data';
+
+export function getStaticPaths() {
+  return publishedProjects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      prevProject: publishedProjects[(index - 1 + publishedProjects.length) % publishedProjects.length],
+      nextProject: publishedProjects[(index + 1) % publishedProjects.length]
+    }
+  }));
+}
+
+interface Props {
+  project: Project;
+  prevProject: Project;
+  nextProject: Project;
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+const hasShots = Boolean(project.screenshots && project.screenshots.length > 0);
+const stackGroups = [
+  { label: 'Frontend / Móvil', items: project.stack.frontend },
+  { label: 'Backend / Lenguajes', items: project.stack.backend },
+  { label: 'Datos & IA', items: project.stack.dataAndAI },
+  { label: 'Infraestructura & Herramientas', items: project.stack.infra }
+].filter((g) => g.items && g.items.length > 0);
+
+const sections = [
+  { id: 'resumen', label: 'Resumen' },
+  { id: 'arquitectura', label: 'Arquitectura' },
+  { id: 'stack', label: 'Stack' },
+  ...(hasShots ? [{ id: 'capturas', label: 'Capturas' }] : [])
+];
+---
+<Layout title={`${project.title} — Flavio García Herrera`} description={project.summary}>
+  <Navbar />
+  <main id="contenido" class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 space-y-6 pb-6">
+    <nav aria-label="Ruta de navegación" class="text-xs font-mono text-[#a39b8e]">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a href="/" data-astro-prefetch class="hover:text-paper transition-colors">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/proyectos" data-astro-prefetch class="hover:text-paper transition-colors">Proyectos</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="text-paper font-medium" aria-current="page">{project.title}</li>
+      </ol>
+    </nav>
+
+    <section class="bento-card hero-glow p-6 sm:p-8 reveal">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-paper/5 border border-paper/15 text-[#ded7ca]">
+          {project.category}
+        </span>
+        {project.metric && (
+          <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-ochre/12 border border-ochre/35 text-ochre">
+            {project.metric}
+          </span>
+        )}
+        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-paper/5 border border-paper/10 text-[#c4bcb0]">
+          {project.year} · {project.status}
+        </span>
+      </div>
+
+      {project.note && <p class="font-hand text-xl text-ochre mb-0.5">{project.note}</p>}
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-paper">{project.title}</h1>
+      <p class="text-sm sm:text-base text-[#d4ccc0] mt-3 max-w-3xl leading-relaxed">{project.summary}</p>
+      {project.team && <p class="text-xs font-mono text-[#a39b8e] mt-2">{project.team}</p>}
+
+      <div class="flex flex-wrap gap-3 mt-5">
+        {project.repo && (
+          <a
+            href={project.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-ochre hover:bg-[#f0c885] text-[#12110f] border border-[#231f1c] shadow-[3px_3px_0_rgba(194,85,78,0.65)] transition-transform hover:-translate-y-0.5"
+          >
+            Ver repositorio en GitHub ↗
+          </a>
+        )}
+        <a
+          href="/contacto"
+          data-astro-prefetch
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-paper/5 hover:bg-paper/10 border border-paper/15 text-paper transition-colors"
+        >
+          Preguntar por este proyecto
+        </a>
+      </div>
+    </section>
+
+    <nav aria-label="Secciones del caso de estudio" class="lg:hidden flex flex-wrap gap-2">
+      {sections.map((s) => (
+        <a
+          href={`#${s.id}`}
+          class="px-3 py-1.5 rounded-lg text-xs font-mono bg-paper/[0.04] border border-paper/12 text-[#ded7ca]"
+        >
+          {s.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <aside class="hidden lg:block lg:col-span-3 lg:sticky lg:top-6 space-y-4">
+        <nav aria-label="Contenido de esta página" class="bento-card p-5 space-y-1">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-[#a39b8e] mb-3">En esta página</p>
+          {sections.map((s, idx) => (
+            <a
+              href={`#${s.id}`}
+              data-spy-link={s.id}
+              class={`block pl-3 py-1.5 text-sm border-l-2 transition-colors ${
+                idx === 0
+                  ? 'border-ochre text-ochre font-medium'
+                  : 'border-paper/12 text-[#a39b8e] hover:text-paper hover:border-paper/35'
+              }`}
+            >
+              {s.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="bento-card p-5 space-y-2 text-xs font-mono">
+          <p class="text-[#a39b8e]">Año</p>
+          <p class="text-paper mb-2">{project.year}</p>
+          <p class="text-[#a39b8e]">Estado</p>
+          <p class="text-paper">{project.status}</p>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-6">
+        <section id="resumen" data-spy-section class="scroll-mt-6 space-y-4">
+          <h2 class="text-xl font-bold text-paper">Resumen</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bento-card p-6">
+              <h3 class="text-sm font-semibold text-crimson mb-2">El problema</h3>
+              <p class="text-sm text-[#d4ccc0] leading-relaxed">{project.problem}</p>
+            </div>
+            <div class="bento-card p-6">
+              <h3 class="text-sm font-semibold text-ochre mb-2">La solución</h3>
+              <p class="text-sm text-[#d4ccc0] leading-relaxed">{project.solution}</p>
+            </div>
+          </div>
+
+          <div class="bento-card p-6">
+            <h3 class="text-sm font-semibold text-paper mb-3">Resultados y puntos clave</h3>
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm text-[#d4ccc0]">
+              {project.highlights.map((h) => (
+                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-paper/[0.025] border border-paper/10">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-ochre shrink-0"></span>
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="arquitectura" data-spy-section class="scroll-mt-6 space-y-4">
+          <h2 class="text-xl font-bold text-paper">Arquitectura modular</h2>
+          <div class="bento-card p-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {project.architecture.map((node, i) => (
+              <div class="flex items-start gap-3 p-4 rounded-xl border border-paper/10 bg-paper/[0.025]">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-crimson/15 text-paper border border-crimson/40 shrink-0">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span class="text-sm text-[#ded7ca] leading-snug">{node}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="stack" data-spy-section class="scroll-mt-6 space-y-4">
+          <h2 class="text-xl font-bold text-paper">Stack tecnológico</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {stackGroups.map((g) => (
+              <div class="bento-card p-6">
+                <h3 class="text-xs font-mono uppercase tracking-wider text-[#a39b8e] mb-3">{g.label}</h3>
+                <div class="flex flex-wrap gap-2">
+                  {g.items?.map((item) => (
+                    <span class="px-3 py-1 rounded-lg text-xs font-mono bg-paper/5 border border-paper/10 text-paper">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {hasShots && (
+          <section id="capturas" data-spy-section class="scroll-mt-6 space-y-4">
+            <h2 class="text-xl font-bold text-paper">Capturas</h2>
+            <div class="bento-card p-6">
+              <ImageGallery client:load title={project.title} screenshots={project.screenshots!} />
+            </div>
+          </section>
+        )}
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <a href={`/proyectos/${prevProject.slug}`} data-astro-prefetch class="bento-card bento-link p-5 group">
+            <span class="text-xs font-mono text-[#a39b8e]">← Anterior</span>
+            <p class="text-base font-bold text-paper group-hover:text-ochre mt-1">{prevProject.title}</p>
+          </a>
+          <a href={`/proyectos/${nextProject.slug}`} data-astro-prefetch class="bento-card bento-link p-5 text-right group">
+            <span class="text-xs font-mono text-[#a39b8e]">Siguiente →</span>
+            <p class="text-base font-bold text-paper group-hover:text-ochre mt-1">{nextProject.title}</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let spyObserver: IntersectionObserver | null = null;
+
+    const cleanupSpy = () => {
+      if (spyObserver) {
+        spyObserver.disconnect();
+        spyObserver = null;
+      }
+    };
+
+    const initSpy = () => {
+      cleanupSpy();
+      const targets = document.querySelectorAll('[data-spy-section]');
+      const links = document.querySelectorAll('[data-spy-link]');
+      if (!targets.length || !links.length) return;
+
+      const setActive = (id: string) => {
+        links.forEach((el) => {
+          const a = el as HTMLAnchorElement;
+          const active = a.dataset.spyLink === id;
+          a.classList.toggle('border-ochre', active);
+          a.classList.toggle('text-ochre', active);
+          a.classList.toggle('font-medium', active);
+          a.classList.toggle('border-paper/12', !active);
+          a.classList.toggle('text-[#a39b8e]', !active);
+        });
+      };
+
+      spyObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible[0]?.target.id) setActive(visible[0].target.id);
+        },
+        { rootMargin: '-15% 0px -65% 0px', threshold: 0.05 }
+      );
+
+      targets.forEach((el) => spyObserver?.observe(el));
+    };
+
+    document.addEventListener('astro:page-load', initSpy);
+    document.addEventListener('astro:before-swap', cleanupSpy);
+  </script>
+</Layout>

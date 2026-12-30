@@ -1,15 +1,11 @@
 import { defineConfig } from "astro/config";
-
-import tailwind from "@astrojs/tailwind";
-
 import react from "@astrojs/react";
+import tailwindcss from "@tailwindcss/vite";
+
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export default defineConfig({
-  integrations: [
-    tailwind({
-      applyBaseStyles: false,
-      nesting: true,
-    }),
-    react(),
-  ],
+  site: host ? `https://${host}` : "http://localhost:4321",
+  integrations: [react()],
+  vite: { plugins: [tailwindcss()] },
 });

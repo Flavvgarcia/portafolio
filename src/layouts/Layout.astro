@@ -1,0 +1,71 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Footer from '../components/Footer.astro';
+import PageSkeleton from '../components/PageSkeleton.astro';
+import CommandPalette from '../components/CommandPalette';
+import { personalInfo, publishedProjects } from '../data';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Flavio García Herrera — Portafolio',
+  description = 'Desarrollador full-stack enfocado en arquitectura modular, inteligencia artificial y agentes de programación.'
+} = Astro.props;
+
+const paletteProjects = publishedProjects.map((p) => ({
+  slug: p.slug,
+  title: p.title,
+  category: p.category
+}));
+---
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/og.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <noscript>
+      <style>#page-skeleton { display: none !important; }</style>
+    </noscript>
+    <ClientRouter />
+  </head>
+  <body class="bg-ink text-paper antialiased min-h-screen">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-ochre focus:text-[#12110f] focus:text-xs focus:font-semibold"
+    >
+      Saltar al contenido principal
+    </a>
+
+    <PageSkeleton />
+
+    <div class="min-h-screen flex flex-col relative z-10">
+      <slot />
+      <Footer />
+    </div>
+
+    <CommandPalette
+      client:load
+      transition:persist
+      projects={paletteProjects}
+      email={personalInfo.email}
+      github={personalInfo.github}
+      linkedin={personalInfo.linkedin}
+    />
+  </body>
+</html>

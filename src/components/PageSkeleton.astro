@@ -1,0 +1,378 @@
+---
+---
+<div id="nav-progress" transition:persist="nav-progress" aria-hidden="true"></div>
+
+<div
+  id="page-skeleton"
+  data-route="home"
+  transition:persist="page-skeleton"
+  aria-hidden="true"
+  class="fixed inset-0 z-50 overflow-hidden bg-ink px-4 sm:px-6 pt-5 pb-10"
+>
+  <div class="w-full max-w-[1160px] mx-auto space-y-8">
+    <!-- Navbar común -->
+    <div class="flex items-center justify-between border-b border-dashed border-paper/12 pb-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full skeleton-bar"></div>
+        <div class="w-24 h-5 skeleton-bar"></div>
+      </div>
+      <div class="hidden md:flex items-center gap-6">
+        <div class="w-16 h-4 skeleton-bar"></div>
+        <div class="w-16 h-4 skeleton-bar"></div>
+        <div class="w-16 h-4 skeleton-bar"></div>
+      </div>
+      <div class="w-20 h-7 rounded-lg skeleton-bar"></div>
+    </div>
+
+    <!-- Ruta: / (Portada) -->
+    <div class="skel-view skel-home space-y-8">
+      <div class="bento-card p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8 md:gap-12">
+        <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-[26px_20px_28px_18px] skeleton-bar shrink-0"></div>
+        <div class="flex-1 w-full space-y-4">
+          <div class="w-44 h-4 skeleton-bar mx-auto md:mx-0"></div>
+          <div class="w-3/4 h-10 skeleton-bar mx-auto md:mx-0"></div>
+          <div class="w-56 h-4 skeleton-bar mx-auto md:mx-0"></div>
+          <div class="w-full max-w-lg h-4 skeleton-bar mx-auto md:mx-0"></div>
+          <div class="w-4/5 max-w-md h-4 skeleton-bar mx-auto md:mx-0"></div>
+          <div class="flex justify-center md:justify-start gap-3 pt-2">
+            <div class="w-36 h-10 rounded-xl skeleton-bar"></div>
+            <div class="w-28 h-10 rounded-xl skeleton-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex items-center justify-between px-1">
+          <div class="w-48 h-6 skeleton-bar"></div>
+          <div class="w-24 h-4 skeleton-bar"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bento-card p-5 space-y-4">
+            <div class="flex justify-between">
+              <div class="w-20 h-5 rounded-full skeleton-bar"></div>
+              <div class="w-16 h-4 skeleton-bar"></div>
+            </div>
+            <div class="w-2/3 h-6 skeleton-bar"></div>
+            <div class="space-y-2">
+              <div class="w-full h-3.5 skeleton-bar"></div>
+              <div class="w-5/6 h-3.5 skeleton-bar"></div>
+            </div>
+            <div class="flex gap-2 pt-2">
+              <div class="w-14 h-5 skeleton-bar"></div>
+              <div class="w-14 h-5 skeleton-bar"></div>
+            </div>
+          </div>
+          <div class="bento-card p-5 space-y-4">
+            <div class="flex justify-between">
+              <div class="w-24 h-5 rounded-full skeleton-bar"></div>
+              <div class="w-16 h-4 skeleton-bar"></div>
+            </div>
+            <div class="w-3/5 h-6 skeleton-bar"></div>
+            <div class="space-y-2">
+              <div class="w-full h-3.5 skeleton-bar"></div>
+              <div class="w-4/5 h-3.5 skeleton-bar"></div>
+            </div>
+            <div class="flex gap-2 pt-2">
+              <div class="w-16 h-5 skeleton-bar"></div>
+              <div class="w-14 h-5 skeleton-bar"></div>
+            </div>
+          </div>
+          <div class="bento-card p-5 space-y-4 hidden md:block">
+            <div class="flex justify-between">
+              <div class="w-14 h-5 rounded-full skeleton-bar"></div>
+              <div class="w-20 h-4 skeleton-bar"></div>
+            </div>
+            <div class="w-3/4 h-6 skeleton-bar"></div>
+            <div class="space-y-2">
+              <div class="w-full h-3.5 skeleton-bar"></div>
+              <div class="w-4/6 h-3.5 skeleton-bar"></div>
+            </div>
+            <div class="flex gap-2 pt-2">
+              <div class="w-16 h-5 skeleton-bar"></div>
+              <div class="w-14 h-5 skeleton-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ruta: /proyectos (Catálogo con filtros) -->
+    <div class="skel-view skel-list space-y-6">
+      <div class="w-32 h-3.5 skeleton-bar"></div>
+      <div class="bento-card p-6 sm:p-8 space-y-3">
+        <div class="w-28 h-4 skeleton-bar"></div>
+        <div class="w-48 h-9 skeleton-bar"></div>
+        <div class="w-full max-w-xl h-4 skeleton-bar"></div>
+      </div>
+      <div class="bento-card p-4 sm:p-5 flex flex-col md:flex-row justify-between gap-4">
+        <div class="flex flex-wrap gap-2">
+          <div class="w-16 h-8 rounded-lg skeleton-bar"></div>
+          <div class="w-24 h-8 rounded-lg skeleton-bar"></div>
+          <div class="w-28 h-8 rounded-lg skeleton-bar"></div>
+          <div class="w-14 h-8 rounded-lg skeleton-bar"></div>
+        </div>
+        <div class="w-full md:w-64 h-8 rounded-xl skeleton-bar"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bento-card p-6 space-y-4">
+          <div class="flex justify-between">
+            <div class="w-24 h-5 rounded-full skeleton-bar"></div>
+            <div class="w-20 h-4 skeleton-bar"></div>
+          </div>
+          <div class="w-1/2 h-6 skeleton-bar"></div>
+          <div class="w-full h-3.5 skeleton-bar"></div>
+          <div class="w-4/5 h-3.5 skeleton-bar"></div>
+        </div>
+        <div class="bento-card p-6 space-y-4">
+          <div class="flex justify-between">
+            <div class="w-28 h-5 rounded-full skeleton-bar"></div>
+            <div class="w-20 h-4 skeleton-bar"></div>
+          </div>
+          <div class="w-3/5 h-6 skeleton-bar"></div>
+          <div class="w-full h-3.5 skeleton-bar"></div>
+          <div class="w-3/4 h-3.5 skeleton-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ruta: /proyectos/[slug] (Caso de estudio) -->
+    <div class="skel-view skel-detail space-y-6">
+      <div class="w-56 h-3.5 skeleton-bar"></div>
+      <div class="bento-card p-6 sm:p-8 space-y-4">
+        <div class="flex gap-2">
+          <div class="w-24 h-5 rounded-full skeleton-bar"></div>
+          <div class="w-28 h-5 rounded-full skeleton-bar"></div>
+        </div>
+        <div class="w-2/3 h-9 skeleton-bar"></div>
+        <div class="w-full max-w-2xl h-4 skeleton-bar"></div>
+        <div class="w-4/5 max-w-xl h-4 skeleton-bar"></div>
+        <div class="flex gap-3 pt-1">
+          <div class="w-44 h-10 rounded-xl skeleton-bar"></div>
+          <div class="w-40 h-10 rounded-xl skeleton-bar"></div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="hidden lg:block lg:col-span-3 bento-card p-5 space-y-3">
+          <div class="w-24 h-3.5 skeleton-bar"></div>
+          <div class="w-20 h-4 skeleton-bar"></div>
+          <div class="w-24 h-4 skeleton-bar"></div>
+          <div class="w-16 h-4 skeleton-bar"></div>
+        </div>
+        <div class="lg:col-span-9 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bento-card p-6 space-y-3">
+            <div class="w-28 h-4 skeleton-bar"></div>
+            <div class="w-full h-3.5 skeleton-bar"></div>
+            <div class="w-5/6 h-3.5 skeleton-bar"></div>
+            <div class="w-3/4 h-3.5 skeleton-bar"></div>
+          </div>
+          <div class="bento-card p-6 space-y-3">
+            <div class="w-24 h-4 skeleton-bar"></div>
+            <div class="w-full h-3.5 skeleton-bar"></div>
+            <div class="w-11/12 h-3.5 skeleton-bar"></div>
+            <div class="w-2/3 h-3.5 skeleton-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ruta: /sobre-mi (Perfil y metodología) -->
+    <div class="skel-view skel-profile space-y-6">
+      <div class="w-32 h-3.5 skeleton-bar"></div>
+      <div class="bento-card p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8 md:gap-12">
+        <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-[26px_20px_28px_18px] skeleton-bar shrink-0"></div>
+        <div class="flex-1 w-full space-y-3.5">
+          <div class="w-36 h-4 skeleton-bar mx-auto md:mx-0"></div>
+          <div class="w-2/3 h-9 skeleton-bar mx-auto md:mx-0"></div>
+          <div class="w-full max-w-xl h-4 skeleton-bar mx-auto md:mx-0"></div>
+          <div class="flex justify-center md:justify-start gap-2 pt-1">
+            <div class="w-28 h-6 skeleton-bar"></div>
+            <div class="w-36 h-6 skeleton-bar"></div>
+          </div>
+        </div>
+      </div>
+      <div class="bento-card p-6 sm:p-8 space-y-4">
+        <div class="w-56 h-6 skeleton-bar"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="h-28 rounded-xl skeleton-bar"></div>
+          <div class="h-28 rounded-xl skeleton-bar"></div>
+          <div class="h-28 rounded-xl skeleton-bar"></div>
+          <div class="h-28 rounded-xl skeleton-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ruta: /contacto (Formulario y enlaces) -->
+    <div class="skel-view skel-contact space-y-6">
+      <div class="w-32 h-3.5 skeleton-bar"></div>
+      <div class="bento-card p-6 sm:p-8 flex items-center justify-between gap-6">
+        <div class="space-y-3 flex-1">
+          <div class="w-28 h-4 skeleton-bar"></div>
+          <div class="w-48 h-9 skeleton-bar"></div>
+          <div class="w-full max-w-md h-4 skeleton-bar"></div>
+        </div>
+        <div class="hidden sm:block w-24 h-24 rounded-2xl skeleton-bar shrink-0"></div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bento-card p-6 space-y-4">
+          <div class="w-40 h-5 skeleton-bar"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="h-10 rounded-xl skeleton-bar"></div>
+            <div class="h-10 rounded-xl skeleton-bar"></div>
+          </div>
+          <div class="h-32 rounded-xl skeleton-bar"></div>
+          <div class="w-36 h-10 rounded-xl skeleton-bar"></div>
+        </div>
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bento-card p-6 h-28 skeleton-bar"></div>
+          <div class="bento-card p-6 h-32 skeleton-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    if (!window.__flavioSkel) {
+      window.__flavioSkel = {
+        mounted: false,
+        bound: false,
+        showing: false,
+        shownAt: 0,
+        hideTimer: 0,
+        safetyTimer: 0,
+        navTimer: 0
+      };
+    }
+    var state = window.__flavioSkel;
+
+    function getEl() {
+      return document.getElementById('page-skeleton');
+    }
+
+    function getRouteKey(pathname) {
+      var p = (pathname || '/').replace(/\/+$/, '') || '/';
+      if (p === '/') return 'home';
+      if (p === '/proyectos') return 'list';
+      if (p.indexOf('/proyectos/') === 0) return 'detail';
+      if (p === '/sobre-mi') return 'profile';
+      if (p === '/contacto') return 'contact';
+      return 'home';
+    }
+
+    function clearTimers() {
+      window.clearTimeout(state.hideTimer);
+      window.clearTimeout(state.safetyTimer);
+    }
+
+    function hideSkeleton() {
+      clearTimers();
+      var el = getEl();
+      if (el) {
+        el.classList.remove('is-instant');
+        void el.offsetWidth;
+        el.classList.remove('is-visible');
+      }
+      state.showing = false;
+    }
+
+    function showSkeleton(pathname, instant) {
+      var el = getEl();
+      if (!el) return;
+      clearTimers();
+      el.dataset.route = getRouteKey(pathname);
+      if (instant) {
+        el.classList.add('is-instant');
+      } else {
+        el.classList.remove('is-instant');
+      }
+      el.classList.add('is-visible');
+      state.showing = true;
+      state.shownAt = Date.now();
+      // Tope duro para que nunca pueda quedarse bloqueado
+      state.safetyTimer = window.setTimeout(hideSkeleton, 1200);
+    }
+
+    function settleSkeleton(minMs) {
+      if (!state.showing) return;
+      window.clearTimeout(state.hideTimer);
+      var elapsed = Date.now() - state.shownAt;
+      var wait = Math.max(0, minMs - elapsed);
+      state.hideTimer = window.setTimeout(hideSkeleton, wait);
+    }
+
+    if (!state.bound) {
+      state.bound = true;
+
+      document.addEventListener('astro:before-preparation', function (e) {
+        // Ignora saltos a anclas (#seccion) dentro de la misma página
+        if (e && e.to && e.from && e.to.pathname === e.from.pathname) return;
+
+        var navBar = document.getElementById('nav-progress');
+        if (navBar) {
+          window.clearTimeout(state.navTimer);
+          navBar.style.opacity = '1';
+          navBar.style.width = '68%';
+        }
+
+        if (e && e.to && e.to.pathname) {
+          showSkeleton(e.to.pathname, false);
+        }
+      });
+
+      document.addEventListener('astro:page-load', function () {
+        var navBar = document.getElementById('nav-progress');
+        if (navBar) {
+          navBar.style.width = '100%';
+          state.navTimer = window.setTimeout(function () {
+            navBar.style.opacity = '0';
+            navBar.style.width = '0%';
+          }, 220);
+        }
+
+        if (state.showing) {
+          settleSkeleton(340);
+        }
+      });
+
+      window.addEventListener('pageshow', function (e) {
+        if (e && e.persisted) hideSkeleton();
+      });
+
+      window.addEventListener('replay-skeleton', function () {
+        window.scrollTo(0, 0);
+        showSkeleton(window.location.pathname, false);
+        settleSkeleton(680);
+      });
+    }
+
+    // Primera carga real de la pestaña o recarga completa (F5)
+    if (!state.mounted) {
+      state.mounted = true;
+      showSkeleton(window.location.pathname, true);
+
+      var reduced = false;
+      try {
+        reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      } catch (e) {}
+
+      if (reduced) {
+        state.hideTimer = window.setTimeout(hideSkeleton, 120);
+      } else {
+        var pageReady = document.readyState === 'complete'
+          ? Promise.resolve()
+          : new Promise(function (resolve) {
+              window.addEventListener('load', resolve, { once: true });
+            });
+        var fontsReady = (document.fonts && document.fonts.ready)
+          ? document.fonts.ready.catch(function () {})
+          : Promise.resolve();
+
+        Promise.all([pageReady, fontsReady]).then(
+          function () { settleSkeleton(450); },
+          function () { settleSkeleton(450); }
+        );
+      }
+    }
+  })();
+</script>

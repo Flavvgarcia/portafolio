@@ -1,70 +1,58 @@
 ---
-import MainLayout from "~/layouts/MainLayout.astro";
-
-import Picture from "~/components/Picture.tsx";
-import About from "~/components/About.tsx";
-import Projects from "~/components/Projects.tsx";
-import DevelopedBy from "~/components/DevelopedBy.tsx";
-import Globe from "~/components/Globe.tsx";
-import Stacks from "~/components/Stacks.tsx";
-import Socials from "~/components/Socials.tsx";
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import About from '../components/About.astro';
+import Work from '../components/Work.astro';
+import AIAgents from '../components/AIAgents.astro';
+import Experience from '../components/Experience.astro';
+import Engineering from '../components/Engineering.astro';
+import Contact from '../components/Contact.astro';
+import DevTerminal from '../components/DevTerminal';
+import Globe from '../components/Globe';
+import LiveClock from '../components/LiveClock';
+import { personalInfo } from '../data';
 ---
+<Layout>
+  <Navbar />
+  <main id="contenido" class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 space-y-10 pb-6">
+    <About />
 
-<MainLayout>
-  <main
-    class="container mx-auto grid grid-cols-4 md:grid-cols-8 xl:grid-cols-12 grid-rows-8 md:grid-rows-5 xl:grid-rows-3 gap-4 md:gap-6 xl:gap-6 p-4 min-h-[140rem] sm:min-h-[100rem] md:min-h-[70rem] lg:min-h-[60rem] xl:min-h-[50rem]"
-  >
-    <div class="card col-span-4 row-span-1 md:row-span-2">
-      <Picture client:idle />
-    </div>
-    <div class="card col-span-4 row-span-1">
-      <About />
-    </div>
-    <div class="card col-span-4 row-span-1">
-      <Projects />
-    </div>
-    <div class="card col-span-4 row-span-1">
-      <DevelopedBy client:idle />
-    </div>
-    <div class="card col-span-4 row-span-2">
-      <Globe client:idle />
-    </div>
-    <div class="card col-span-4 row-span-1">
-      <Stacks />
-    </div>
-    <div class="card col-span-4 md:col-span-8 xl:col-span-4 row-span-1">
-      <Socials />
-    </div>
+    <Work />
+
+    <section aria-labelledby="perfil-heading" class="space-y-4 reveal" style="animation-delay:110ms">
+      <div class="px-1">
+        <p class="font-hand text-xl text-ochre leading-none mb-1">detrás del código</p>
+        <h2 id="perfil-heading" class="text-xl sm:text-2xl font-bold text-paper tracking-tight">Cómo trabajo</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7">
+          <DevTerminal client:load />
+        </div>
+        <div class="lg:col-span-5">
+          <AIAgents />
+        </div>
+        <div class="lg:col-span-4">
+          <Experience />
+        </div>
+        <div class="lg:col-span-4">
+          <Engineering />
+        </div>
+        <section class="lg:col-span-4 bento-card relative min-h-[210px] overflow-hidden">
+          <div class="absolute inset-0">
+            <Globe client:load />
+          </div>
+          <span class="absolute top-3 right-3 font-hand text-base px-2 py-0.5 rounded-lg bg-ink/75 border border-paper/15 text-ochre pointer-events-none">
+            arrastra el planeta
+          </span>
+          <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-ink/95 via-ink/55 to-transparent pointer-events-none">
+            <p class="text-sm font-semibold text-paper">{personalInfo.location}</p>
+            <p class="text-xs font-mono text-[#c4bcb0] mt-0.5">Hora local: <LiveClock client:load /></p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <Contact />
   </main>
-</MainLayout>
-
-<style>
-  .card {
-    z-index: 1;
-    position: relative;
-    border: 1px solid transparent;
-    border-radius: 2rem;
-    background:
-      padding-box linear-gradient(rgb(var(--neutral-2)), rgb(var(--neutral-2))),
-      border-box linear-gradient(rgb(var(--neutral-4)), rgb(var(--neutral-3) / 0.5));
-    overflow: hidden;
-
-    @apply transition ring-2 ring-offset-0 ring-neutral-5 ring-offset-neutral-1;
-
-    &:hover {
-      @apply ring-offset-2 lg:ring-offset-4;
-    }
-  }
-
-  .card::after {
-    z-index: -1;
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    background-image: url("/nnnoise.svg");
-    overflow: hidden;
-  }
-</style>
+</Layout>

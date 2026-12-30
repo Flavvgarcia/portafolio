@@ -1,0 +1,37 @@
+---
+import { personalInfo } from '../data';
+---
+<footer class="w-full max-w-[1160px] mx-auto px-4 sm:px-6 pt-6 pb-10 mt-8 border-t border-dashed border-paper/15">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#a39b8e]">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span class="font-hand text-lg text-ochre leading-none">Hecho en Morelia</span>
+      <span aria-hidden="true">·</span>
+      <span class="font-mono">© 2026 {personalInfo.name}</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-4 font-mono">
+      <button
+        id="replay-skeleton-btn"
+        type="button"
+        class="text-[#c4bcb0] hover:text-ochre transition-colors cursor-pointer underline underline-offset-4 decoration-paper/20"
+      >
+        Repetir carga
+      </button>
+      <a href="/proyectos" data-astro-prefetch class="hover:text-paper transition-colors">Proyectos</a>
+      <a href="/sobre-mi" data-astro-prefetch class="hover:text-paper transition-colors">Sobre mí</a>
+      <a href="/contacto" data-astro-prefetch class="hover:text-paper transition-colors">Contacto</a>
+      <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" class="hover:text-paper transition-colors">GitHub ↗</a>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      const btn = document.getElementById('replay-skeleton-btn');
+      if (btn && btn.dataset.bound !== '1') {
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', () => {
+          window.dispatchEvent(new CustomEvent('replay-skeleton'));
+        });
+      }
+    });
+  </script>
+</footer>

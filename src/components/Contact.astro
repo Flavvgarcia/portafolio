@@ -1,0 +1,57 @@
+---
+import { personalInfo } from '../data';
+import CopyEmailButton from './CopyEmailButton';
+---
+<section id="contacto" class="bento-card hero-glow p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 scroll-mt-6">
+  <div class="flex items-center gap-4 max-w-xl">
+    <div class="hidden sm:block w-16 h-16 rounded-2xl bg-paper border-2 border-[#231f1c] overflow-hidden shrink-0 -rotate-3 shadow-[3px_3px_0_rgba(194,85,78,0.5)]">
+      <img
+        src={personalInfo.avatar}
+        alt="Avatar de Flavio"
+        onerror={`this.onerror=null;this.src='${personalInfo.photo}';`}
+        class="w-full h-full object-cover object-top"
+      />
+    </div>
+    <div class="space-y-1.5">
+      <p class="font-hand text-xl text-ochre leading-none">escríbeme</p>
+      <h2 class="text-2xl sm:text-3xl font-bold text-paper tracking-tight">¿Tienes un proyecto o vacante?</h2>
+      <p class="text-sm text-[#c4bcb0] leading-relaxed">
+        Disponible para desarrollo web y móvil, integración de IA y colaboración en ingeniería de software.
+      </p>
+    </div>
+  </div>
+
+  <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0 lg:min-w-83.75">
+    <div class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl border border-paper/15 bg-[#0a0908]/80">
+      <a href={`mailto:${personalInfo.email}`} class="text-xs sm:text-sm font-mono text-paper hover:text-ochre transition-colors truncate">
+        {personalInfo.email}
+      </a>
+      <CopyEmailButton client:load email={personalInfo.email} compact={true} />
+    </div>
+    <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono">
+      <a
+        href="/contacto"
+        data-astro-prefetch
+        class="px-3.5 py-2 rounded-xl font-semibold bg-ochre hover:bg-[#f0c885] text-[#12110f] border border-[#231f1c] transition-colors"
+      >
+        Abrir formulario →
+      </a>
+      <a
+        href={personalInfo.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-3.5 py-2 rounded-xl border border-paper/15 bg-paper/3 hover:border-ochre/40 text-[#ded7ca] transition-colors"
+      >
+        LinkedIn ↗
+      </a>
+      <a
+        href={personalInfo.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-3.5 py-2 rounded-xl border border-paper/15 bg-paper/3 hover:border-ochre/40 text-[#ded7ca] transition-colors"
+      >
+        GitHub ↗
+      </a>
+    </div>
+  </div>
+</section>

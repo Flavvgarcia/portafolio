@@ -1,119 +1,200 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef } from 'react';
 
-import { useSpring } from "@react-spring/web";
+const DOTS: [number, number][] = [
+  [58, -110], [54, -120], [54, -104], [50, -118], [50, -106], [50, -94],
+  [48, -122], [46, -112], [46, -98], [46, -86], [44, -76],
+  [42, -122], [42, -110], [42, -96], [42, -84], [40, -76],
+  [38, -120], [38, -108], [38, -96], [38, -86], [36, -116],
+  [34, -112], [34, -102], [34, -90], [34, -82], [32, -108],
+  [30, -104], [30, -94], [28, -106], [28, -98], [26, -102],
+  [24, -106], [24, -100], [22, -104], [21, -98], [20, -101],
+  [19, -99], [18, -96], [17, -92], [15, -88], [13, -86], [10, -84], [8, -80],
+  [6, -74], [4, -72], [0, -76], [-6, -74], [-12, -70], [-18, -68], [-24, -64],
+  [52, -2], [48, 4], [42, -4], [40, 14], [50, 14], [58, 12], [32, 30], [18, 16]
+];
 
-import cobe from "cobe";
-
-const color = (() => {
-  const convert = (v: string) => {
-    const n = Number(v);
-    if (isNaN(n)) throw new Error("color convert error");
-    return n / 255;
-  };
-
-  return <T extends [string, string, string]>(t: T) => [convert(t[0]), convert(t[1]), convert(t[2])] as [number, number, number];
-})();
-
-const getPropertyValueFrom = (style: CSSStyleDeclaration, varName: string) =>
-  style.getPropertyValue(varName).split(" ") as [string, string, string];
-
-const Globe = () => {
-  const ref = useRef<HTMLCanvasElement | null>(null);
-  const pointerInteracting = useRef<number | null>(null);
-  const pointerInteractionMovement = useRef<number>(0);
-  const [{ r }, api] = useSpring(() => ({ r: 0, config: { mass: 1, tension: 280, friction: 40, precision: 0.001 } }));
+export default function Globe() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    let phi = 0;
-    let width = 0;
-    const onResize = () => ref.current && (width = ref.current.offsetWidth);
-    window.addEventListener("resize", onResize);
-    onResize();
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-    const style = getComputedStyle(document.documentElement);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf = 0;
+    let lon0 = -101;
+    let lat0 = 24;
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let t = 0;
 
-    const globe = cobe(ref.current!, {
-      devicePixelRatio: 2,
-      width: width * 2,
-      height: width * 2,
-      phi: 0,
-      theta: 0.3,
-      dark: 1,
-      diffuse: 3,
-      mapSamples: 16000,
-      mapBrightness: 2,
-      baseColor: color(getPropertyValueFrom(style, "--neutral-9")),
-      markerColor: color(getPropertyValueFrom(style, "--primary-9")),
-      glowColor: color(getPropertyValueFrom(style, "--neutral-11")),
-      markers: [
-        {
-          // Coordenadas de Morelia, Michoacán
-          location: [19.7006, -101.1859],
-          size: 0.1,
-        },
-      ],
-      onRender: (state) => {
-        if (!pointerInteracting.current) phi += 0.005;
-        state.phi = phi + r.get();
-        state.width = width * 2;
-        state.height = width * 2;
-      },
-    });
-    setTimeout(() => (ref.current!.style.opacity = "1"));
+    const project = (lat: number, lon: number, r: number, cx: number, cy: number) => {
+      const phi = (lat * Math.PI) / 180;
+      const dLon = ((lon - lon0) * Math.PI) / 180;
+      const phi0 = (lat0 * Math.PI) / 180;
+      return {
+        x: cx + r * Math.cos(phi) * Math.sin(dLon),
+        y: cy - r * (Math.cos(phi0) * Math.sin(phi) - Math.sin(phi0) * Math.cos(phi) * Math.cos(dLon)),
+        z: Math.sin(phi0) * Math.sin(phi) + Math.cos(phi0) * Math.cos(phi) * Math.cos(dLon)
+      };
+    };
+
+    const renderFrame = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(rect.width, 1);
+      const h = Math.max(rect.height, 1);
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w * 0.56;
+      const cy = h * 1.12;
+      const r = Math.min(w * 0.72, h * 1.38);
+
+      const halo = ctx.createRadialGradient(cx, cy, r * 0.85, cx, cy, r * 1.24);
+      halo.addColorStop(0, 'rgba(217, 155, 78, 0.25)');
+      halo.addColorStop(0.45, 'rgba(180, 120, 55, 0.08)');
+      halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 1.24, 0, Math.PI * 2);
+      ctx.fill();
+
+      const sphere = ctx.createRadialGradient(cx - r * 0.2, cy - r * 0.75, r * 0.1, cx, cy, r);
+      sphere.addColorStop(0, '#2a2016');
+      sphere.addColorStop(0.65, '#12100e');
+      sphere.addColorStop(1, '#09090b');
+      ctx.fillStyle = sphere;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(245, 195, 130, 0.22)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255, 220, 180, 0.06)';
+      for (let lat = -40; lat <= 60; lat += 20) {
+        ctx.beginPath();
+        let started = false;
+        for (let lon = -180; lon <= 180; lon += 6) {
+          const p = project(lat, lon, r, cx, cy);
+          if (p.z > 0) {
+            if (!started) { ctx.moveTo(p.x, p.y); started = true; }
+            else ctx.lineTo(p.x, p.y);
+          } else started = false;
+        }
+        ctx.stroke();
+      }
+      for (let lon = -180; lon < 180; lon += 30) {
+        ctx.beginPath();
+        let started = false;
+        for (let lat = -60; lat <= 80; lat += 6) {
+          const p = project(lat, lon, r, cx, cy);
+          if (p.z > 0) {
+            if (!started) { ctx.moveTo(p.x, p.y); started = true; }
+            else ctx.lineTo(p.x, p.y);
+          } else started = false;
+        }
+        ctx.stroke();
+      }
+
+      for (const [lat, lon] of DOTS) {
+        const p = project(lat, lon, r, cx, cy);
+        if (p.z > 0.05) {
+          ctx.fillStyle = `rgba(225, 190, 145, ${0.22 + p.z * 0.45})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      const m = project(19.7, -101.2, r, cx, cy);
+      if (m.z > 0) {
+        const pulse = reduceMotion ? 7 : 5 + Math.abs(Math.sin(t * 2)) * 7;
+        ctx.strokeStyle = 'rgba(245, 178, 90, 0.48)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, pulse, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = '#fbbf24';
+        ctx.shadowBlur = reduceMotion ? 0 : 12;
+        ctx.shadowColor = '#f59e0b';
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    };
+
+    const tick = () => {
+      t += 0.015;
+      if (!dragging) {
+        lon0 += (-101 + Math.sin(t * 0.4) * 8 - lon0) * 0.015;
+        lat0 += (24 - lat0) * 0.02;
+      }
+      renderFrame();
+      raf = requestAnimationFrame(tick);
+    };
+
+    const onDown = (e: PointerEvent) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      lon0 -= dx * 0.45;
+      lat0 = Math.max(-45, Math.min(60, lat0 + dy * 0.35));
+      if (reduceMotion) renderFrame();
+    };
+    const onUp = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      try { canvas.releasePointerCapture(e.pointerId); } catch {}
+    };
+    const onResize = () => {
+      if (reduceMotion) renderFrame();
+    };
+
+    canvas.addEventListener('pointerdown', onDown);
+    canvas.addEventListener('pointermove', onMove);
+    canvas.addEventListener('pointerup', onUp);
+    canvas.addEventListener('pointercancel', onUp);
+    window.addEventListener('resize', onResize);
+
+    if (reduceMotion) {
+      renderFrame();
+    } else {
+      raf = requestAnimationFrame(tick);
+    }
+
     return () => {
-      globe.destroy();
-      window.removeEventListener("resize", onResize);
+      if (raf) cancelAnimationFrame(raf);
+      canvas.removeEventListener('pointerdown', onDown);
+      canvas.removeEventListener('pointermove', onMove);
+      canvas.removeEventListener('pointerup', onUp);
+      canvas.removeEventListener('pointercancel', onUp);
+      window.removeEventListener('resize', onResize);
     };
   }, []);
 
   return (
-    <div className="relative flex items-center justify-center w-full h-full overflow-hidden">
-      
-      {/* Etiqueta animada flotante */}
-      <div className="absolute top-4 md:top-6 z-10 flex items-center gap-2 px-4 py-2 bg-neutral-2/70 backdrop-blur-md border border-neutral-4 rounded-full pointer-events-none">
-        <span className="relative flex h-2.5 w-2.5">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-9 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary-10"></span>
-        </span>
-        <span className="text-xs md:text-sm font-medium text-neutral-11">Morelia, Michoacán</span>
-      </div>
-
-      {/* Globo interactivo */}
-      <div className="relative w-full max-w-[900px] aspect-square m-auto">
-        <canvas
-          ref={ref}
-          onPointerDown={(e) => {
-            pointerInteracting.current = e.clientX - pointerInteractionMovement.current;
-            ref.current!.style.cursor = "grabbing";
-          }}
-          onPointerUp={() => {
-            pointerInteracting.current = null;
-            ref.current!.style.cursor = "grab";
-          }}
-          onPointerOut={() => {
-            pointerInteracting.current = null;
-            ref.current!.style.cursor = "grab";
-          }}
-          onMouseMove={(e) => {
-            if (pointerInteracting.current !== null) {
-              const delta = e.clientX - pointerInteracting.current;
-              pointerInteractionMovement.current = delta;
-              api.start({ r: delta / 200 });
-            }
-          }}
-          onTouchMove={(e) => {
-            if (pointerInteracting.current !== null && e.touches[0]) {
-              const delta = e.touches[0].clientX - pointerInteracting.current;
-              pointerInteractionMovement.current = delta;
-              api.start({ r: delta / 100 });
-            }
-          }}
-          className="w-full h-full"
-          style={{ cursor: "grab", contain: "layout paint size", opacity: 0, transition: "opacity 1s ease" }}
-        />
-      </div>
-    </div>
+    <canvas
+      ref={canvasRef}
+      aria-label="Globo interactivo centrado en Morelia, Michoacán"
+      className="w-full h-full block cursor-grab active:cursor-grabbing touch-none"
+    />
   );
-};
-
-export default Globe;
+}
