@@ -5,17 +5,18 @@
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --font-hand: 'Caveat', cursive;
-  --color-paper: #f4eee3;
-  --color-ink: #0c0b0a;
-  --color-card: #151311;
-  --color-ochre: #e8b86d;
-  --color-crimson: #c2554e;
+  --color-paper: #f7ebe5;
+  --color-ink: #11080a;
+  --color-card: #1b0e11;
+  --color-ochre: #f7b5b3;
+  --color-crimson: #d4a288;
+  --color-rosewood: #70020f;
 }
 
 @layer base {
   ::selection {
-    background-color: rgba(232, 184, 109, 0.35);
-    color: #f4eee3;
+    background-color: rgba(247, 181, 179, 0.34);
+    color: #f7ebe5;
   }
 
   :root {
@@ -24,29 +25,54 @@
 
   html {
     scroll-behavior: smooth;
-    background-color: #0c0b0a;
+    background-color: #11080a;
   }
 
+  /* Fondo multicapa: luz cálida + puntos en intersecciones + vichy Rosewood + trama twill */
   body {
     font-family: var(--font-sans);
-    background-color: #0c0b0a;
+    background-color: #11080a;
     background-image:
-      radial-gradient(ellipse 60% 40% at 12% 10%, rgba(194, 85, 78, 0.08), transparent 60%),
-      radial-gradient(ellipse 55% 40% at 88% 4%, rgba(232, 184, 109, 0.07), transparent 55%),
-      radial-gradient(rgba(244, 238, 227, 0.065) 1px, transparent 1px);
-    background-size: auto, auto, 24px 24px;
+      radial-gradient(ellipse 65% 45% at 10% 8%, rgba(112, 2, 15, 0.4), transparent 62%),
+      radial-gradient(ellipse 55% 42% at 90% 6%, rgba(247, 181, 179, 0.13), transparent 58%),
+      radial-gradient(ellipse 52% 38% at 50% 100%, rgba(212, 162, 136, 0.08), transparent 62%),
+      radial-gradient(rgba(247, 235, 229, 0.09) 1px, transparent 1px),
+      repeating-linear-gradient(
+        90deg,
+        rgba(112, 2, 15, 0.11) 0px,
+        rgba(112, 2, 15, 0.11) 28px,
+        transparent 28px,
+        transparent 56px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(112, 2, 15, 0.09) 0px,
+        rgba(112, 2, 15, 0.09) 28px,
+        transparent 28px,
+        transparent 56px
+      ),
+      repeating-linear-gradient(
+        45deg,
+        rgba(247, 181, 179, 0.025) 0px,
+        rgba(247, 181, 179, 0.025) 1px,
+        transparent 1px,
+        transparent 6px
+      );
+    background-size: auto, auto, auto, 28px 28px, auto, auto, auto;
+    background-position: 0 0, 0 0, 0 0, -14px -14px, 0 0, 0 0, 0 0;
     background-attachment: fixed;
-    color: #f4eee3;
+    color: #f7ebe5;
   }
 
+  /* Grano táctil tipo papel prensado / arena cálida */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 40;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.055;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='1'/%3E%3C/svg%3E");
   }
 
   h1, h2, h3 {
@@ -54,16 +80,36 @@
   }
 
   :focus-visible {
-    outline: 2px solid #e8b86d;
+    outline: 2px solid #f7b5b3;
     outline-offset: 2px;
   }
 }
 
-/* Oculto por defecto: nunca bloquea la página si algo falla */
+/* Esqueleto oculto por defecto con la misma tela gingham del fondo */
 #page-skeleton {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  background-color: #11080a;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 10% 8%, rgba(112, 2, 15, 0.34), transparent 62%),
+    radial-gradient(rgba(247, 235, 229, 0.065) 1px, transparent 1px),
+    repeating-linear-gradient(
+      90deg,
+      rgba(112, 2, 15, 0.09) 0px,
+      rgba(112, 2, 15, 0.09) 28px,
+      transparent 28px,
+      transparent 56px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(112, 2, 15, 0.08) 0px,
+      rgba(112, 2, 15, 0.08) 28px,
+      transparent 28px,
+      transparent 56px
+    );
+  background-size: auto, 28px 28px, auto, auto;
+  background-position: 0 0, -14px -14px, 0 0, 0 0;
   transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s ease;
 }
 
@@ -107,13 +153,31 @@
 }
 
 @layer components {
+  /* Tarjetas con tramado fino de lino cruzado y brillo superior cálido */
   .bento-card {
     position: relative;
     overflow: hidden;
     border-radius: 1rem;
-    border: 1px solid rgba(244, 238, 227, 0.11);
-    background: linear-gradient(180deg, rgba(23, 21, 19, 0.96) 0%, rgba(16, 15, 13, 0.98) 100%);
-    box-shadow: inset 0 1px 0 0 rgba(244, 238, 227, 0.05), 0 8px 24px -18px rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(247, 235, 229, 0.12);
+    background-color: #1b0e11;
+    background-image:
+      radial-gradient(ellipse 90% 55% at 50% -10%, rgba(247, 181, 179, 0.06), transparent 60%),
+      repeating-linear-gradient(
+        -45deg,
+        rgba(247, 235, 229, 0.018) 0px,
+        rgba(247, 235, 229, 0.018) 1px,
+        transparent 1px,
+        transparent 8px
+      ),
+      repeating-linear-gradient(
+        45deg,
+        rgba(212, 162, 136, 0.016) 0px,
+        rgba(212, 162, 136, 0.016) 1px,
+        transparent 1px,
+        transparent 12px
+      ),
+      linear-gradient(180deg, rgba(32, 16, 20, 0.96) 0%, rgba(19, 9, 12, 0.98) 100%);
+    box-shadow: inset 0 1px 0 0 rgba(247, 235, 229, 0.065), 0 8px 24px -18px rgba(0, 0, 0, 0.92);
   }
 
   .bento-link {
@@ -121,42 +185,101 @@
   }
 
   .bento-link:hover {
-    border-color: rgba(232, 184, 109, 0.5);
+    border-color: rgba(247, 181, 179, 0.56);
     transform: translate(-2px, -2px);
-    box-shadow: 4px 4px 0 0 rgba(232, 184, 109, 0.22), 0 16px 32px -20px rgba(0, 0, 0, 0.95);
+    box-shadow:
+      4px 4px 0 0 rgba(112, 2, 15, 0.78),
+      inset 0 1px 0 0 rgba(247, 181, 179, 0.14),
+      0 16px 32px -20px rgba(0, 0, 0, 0.95);
   }
 
+  /* Portada estilo hoja de cuaderno rayado sobre tela vino */
   .hero-glow {
-    background:
-      radial-gradient(circle at 8% 30%, rgba(194, 85, 78, 0.14), transparent 46%),
-      radial-gradient(circle at 92% 15%, rgba(232, 184, 109, 0.11), transparent 42%),
-      linear-gradient(180deg, rgba(24, 22, 19, 0.97) 0%, rgba(15, 14, 12, 0.99) 100%);
+    background-color: #1d0f12;
+    background-image:
+      radial-gradient(circle at 8% 30%, rgba(112, 2, 15, 0.42), transparent 50%),
+      radial-gradient(circle at 92% 15%, rgba(212, 162, 136, 0.16), transparent 46%),
+      repeating-linear-gradient(
+        135deg,
+        rgba(247, 181, 179, 0.028) 0px,
+        rgba(247, 181, 179, 0.028) 1px,
+        transparent 1px,
+        transparent 10px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(212, 162, 136, 0.05) 0px,
+        rgba(212, 162, 136, 0.05) 1px,
+        transparent 1px,
+        transparent 30px
+      ),
+      linear-gradient(180deg, rgba(35, 17, 21, 0.97) 0%, rgba(18, 9, 11, 0.99) 100%);
   }
 
   .sketch-divider {
-    border-top: 1px dashed rgba(244, 238, 227, 0.14);
+    border-top: 1px dashed rgba(212, 162, 136, 0.28);
   }
 
+  /* Sticker de cartulina de algodón prensado */
   .sticker-paper {
-    background: #f4eee3;
-    border: 2px solid #231f1c;
+    background-color: #f7ebe5;
+    background-image:
+      radial-gradient(circle at 50% 50%, transparent 58%, rgba(112, 2, 15, 0.085) 100%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.44 0 0 0 0 0.05 0 0 0 0 0.09 0 0 0 0.065 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)'/%3E%3C/svg%3E");
+    border: 2px solid #70020f;
     border-radius: 26px 20px 28px 18px;
-    box-shadow: 5px 5px 0 0 rgba(194, 85, 78, 0.5), 0 14px 28px -12px rgba(0, 0, 0, 0.85);
+    box-shadow:
+      5px 5px 0 0 rgba(112, 2, 15, 0.85),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+      0 14px 28px -12px rgba(0, 0, 0, 0.85);
   }
 
+  /* Washi tape con patrón gingham/vichy */
   .tape-strip {
-    background: rgba(232, 184, 109, 0.38);
-    border: 1px solid rgba(244, 238, 227, 0.25);
+    background-color: rgba(247, 181, 179, 0.44);
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        rgba(112, 2, 15, 0.16) 0px,
+        rgba(112, 2, 15, 0.16) 6px,
+        transparent 6px,
+        transparent 12px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(247, 235, 229, 0.28) 0px,
+        rgba(247, 235, 229, 0.28) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+    border: 1px solid rgba(247, 235, 229, 0.35);
     backdrop-filter: blur(2px);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Utilidades opcionales para variar secciones puntuales */
+  .texture-hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(247, 181, 179, 0.04) 0px,
+      rgba(247, 181, 179, 0.04) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+  }
+
+  .texture-dots {
+    background-image: radial-gradient(rgba(212, 162, 136, 0.12) 1px, transparent 1px);
+    background-size: 16px 16px;
   }
 
   .skeleton-bar {
     background: linear-gradient(
       90deg,
-      rgba(244, 238, 227, 0.06) 25%,
-      rgba(232, 184, 109, 0.16) 50%,
-      rgba(244, 238, 227, 0.06) 75%
+      rgba(247, 235, 229, 0.055) 25%,
+      rgba(247, 181, 179, 0.18) 50%,
+      rgba(212, 162, 136, 0.09) 65%,
+      rgba(247, 235, 229, 0.055) 75%
     );
     background-size: 220% 100%;
     animation: shimmer 1.3s ease-in-out infinite;
@@ -174,7 +297,7 @@
     height: 2.5px;
     width: 0%;
     z-index: 60;
-    background: linear-gradient(90deg, #e8b86d, #c2554e);
+    background: linear-gradient(90deg, #f7b5b3, #d4a288, #70020f);
     opacity: 0;
     transition: width 0.28s ease, opacity 0.22s ease;
     pointer-events: none;
@@ -194,7 +317,7 @@
 
   .skeleton-bar {
     animation: none;
-    background: rgba(244, 238, 227, 0.09);
+    background: rgba(247, 235, 229, 0.09);
   }
 
   .bento-link:hover {

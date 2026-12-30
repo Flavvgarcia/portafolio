@@ -66,8 +66,8 @@ export default function AvatarSticker({ name, avatarSrc, photoSrc, compact = fal
             aria-pressed={mode === 'dibujo'}
             className={`px-3 py-1 rounded-full text-[11px] font-mono transition-colors cursor-pointer ${
               mode === 'dibujo'
-                ? 'bg-paper text-[#12110f] font-semibold'
-                : 'text-[#b8b0a4] hover:text-paper'
+                ? 'bg-paper text-[#2b070c] font-semibold'
+                : 'text-[#c7aba4] hover:text-paper'
             }`}
           >
             Dibujo
@@ -78,8 +78,8 @@ export default function AvatarSticker({ name, avatarSrc, photoSrc, compact = fal
             aria-pressed={mode === 'foto'}
             className={`px-3 py-1 rounded-full text-[11px] font-mono transition-colors cursor-pointer ${
               mode === 'foto'
-                ? 'bg-paper text-[#12110f] font-semibold'
-                : 'text-[#b8b0a4] hover:text-paper'
+                ? 'bg-paper text-[#2b070c] font-semibold'
+                : 'text-[#c7aba4] hover:text-paper'
             }`}
           >
             Foto

@@ -42,8 +42,8 @@ export default function ProjectsFilter({ projects }: Props) {
               aria-pressed={category === cat}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors cursor-pointer ${
                 category === cat
-                  ? 'bg-paper border-paper text-[#12110f] font-semibold'
-                  : 'bg-paper/[0.03] border-paper/12 text-[#b8b0a4] hover:text-paper hover:border-ochre/40'
+                  ? 'bg-paper border-paper text-[#2b070c] font-semibold'
+                  : 'bg-paper/[0.03] border-paper/12 text-[#c7aba4] hover:text-paper hover:border-ochre/40'
               }`}
             >
               {cat}
@@ -57,11 +57,11 @@ export default function ProjectsFilter({ projects }: Props) {
           onChange={(e) => setSearch(e.target.value)}
           aria-label="Buscar proyectos por nombre o tecnología"
           placeholder="Buscar por nombre o stack..."
-          className="w-full md:w-64 px-3.5 py-2 rounded-xl bg-[#0a0908] border border-paper/15 focus:border-ochre/60 text-xs font-mono text-paper placeholder:text-[#8f877b] outline-none"
+          className="w-full md:w-64 px-3.5 py-2 rounded-xl bg-[#0d0608] border border-paper/15 focus:border-ochre/60 text-xs font-mono text-paper placeholder:text-[#9b7c76] outline-none"
         />
       </div>
 
-      <p className="text-xs font-mono text-[#a39b8e]" aria-live="polite">
+      <p className="text-xs font-mono text-[#b2938c]" aria-live="polite">
         Mostrando <span className="text-paper font-semibold">{filtered.length}</span> de {projects.length} proyectos
       </p>
 
@@ -82,14 +82,14 @@ export default function ProjectsFilter({ projects }: Props) {
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs text-crimson">{String(idx + 1).padStart(2, '0')}</span>
-                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-paper/5 border border-paper/15 text-[#ded7ca]">
+                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-paper/5 border border-paper/15 text-[#ecdad4]">
                       {proj.category}
                     </span>
                   </div>
                   {proj.metric ? (
                     <span className="text-[11px] font-mono text-ochre">{proj.metric}</span>
                   ) : (
-                    <span className="text-[11px] font-mono text-[#a39b8e]">{proj.year}</span>
+                    <span className="text-[11px] font-mono text-[#b2938c]">{proj.year}</span>
                   )}
                 </div>
                 <h2 className="text-xl font-bold text-paper group-hover:text-ochre transition-colors mb-1">
@@ -98,21 +98,21 @@ export default function ProjectsFilter({ projects }: Props) {
                 {proj.note && (
                   <p className="font-hand text-base text-ochre/90 mb-2">{proj.note}</p>
                 )}
-                <p className="text-sm text-[#c4bcb0] leading-relaxed">{proj.subtitle}</p>
+                <p className="text-sm text-[#d2b9b2] leading-relaxed">{proj.subtitle}</p>
               </div>
 
               <div className="space-y-3">
                 <div className="flex flex-wrap gap-1.5">
                   {shownTech.map((tech) => (
-                    <span key={tech} className="text-[11px] font-mono px-2 py-0.5 rounded bg-paper/[0.04] border border-paper/10 text-[#d4ccc0]">
+                    <span key={tech} className="text-[11px] font-mono px-2 py-0.5 rounded bg-paper/[0.04] border border-paper/10 text-[#e3cdc6]">
                       {tech}
                     </span>
                   ))}
                   {extraCount > 0 && (
-                    <span className="text-[11px] font-mono px-1.5 py-0.5 text-[#a39b8e]">+{extraCount}</span>
+                    <span className="text-[11px] font-mono px-1.5 py-0.5 text-[#b2938c]">+{extraCount}</span>
                   )}
                 </div>
-                <div className="flex items-center justify-between pt-3 sketch-divider text-xs font-mono text-[#c4bcb0] group-hover:text-ochre transition-colors">
+                <div className="flex items-center justify-between pt-3 sketch-divider text-xs font-mono text-[#d2b9b2] group-hover:text-ochre transition-colors">
                   <span>{proj.status}</span>
                   <span>Leer caso →</span>
                 </div>
@@ -124,7 +124,7 @@ export default function ProjectsFilter({ projects }: Props) {
 
       {filtered.length === 0 && (
         <div className="bento-card p-10 text-center space-y-3">
-          <p className="text-sm text-[#c4bcb0]">No hay proyectos que coincidan con tu búsqueda.</p>
+          <p className="text-sm text-[#d2b9b2]">No hay proyectos que coincidan con tu búsqueda.</p>
           <button
             type="button"
             onClick={() => { setCategory('Todos'); setSearch(''); }}
