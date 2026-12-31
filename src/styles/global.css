@@ -323,10 +323,24 @@ a:has(.exlibris-ring) { background-color: #fcf6f0 !important; }
 [data-dev-terminal],
 .dark-console {
   background-color: #fcf7f2 !important;
-  background-image: none !important;
-  border: 1px solid rgba(112, 2, 15, 0.2) !important;
+  background-image: linear-gradient(180deg, #fdfaf6 0%, #f5ebe1 100%) !important;
+  border: 1px solid rgba(112, 2, 15, 0.22) !important;
   border-radius: 1rem !important;
-  box-shadow: 0 10px 26px -18px rgba(112, 2, 15, 0.22) !important;
+  color: #2b0a10 !important;
+}
+[data-dev-terminal] > div,
+.dark-console > div {
+  background-color: transparent !important;
+}
+[data-dev-terminal] button,
+.dark-console button {
+  background-color: #f4e8dc !important;
+  border: 1px solid rgba(112, 2, 15, 0.22) !important;
+  color: #2b0a10 !important;
+}
+[data-dev-terminal] input,
+.dark-console input {
+  background-color: #ffffff !important;
   color: #2b0a10 !important;
 }
 .hero-watermark { opacity: 0.048 !important; }
