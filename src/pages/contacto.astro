@@ -5,11 +5,12 @@ import ContactForm from '../components/ContactForm';
 import CopyEmailButton from '../components/CopyEmailButton';
 import LiveClock from '../components/LiveClock';
 import { personalInfo } from '../data';
+import Globe from '../components/Globe';
 ---
 <Layout title="Contacto — Flavio García Herrera">
   <Navbar />
   <main id="contenido" class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 space-y-6 pb-6">
-    <nav aria-label="Ruta de navegación" class="text-xs font-mono text-[#b2938c]">
+    <nav aria-label="Ruta de navegación" class="text-xs font-mono text-[#744549]">
       <ol class="flex flex-wrap items-center gap-2">
         <li><a href="/" data-astro-prefetch class="hover:text-paper transition-colors">Inicio</a></li>
         <li aria-hidden="true">/</li>
@@ -19,13 +20,12 @@ import { personalInfo } from '../data';
 
     <section class="bento-card hero-glow p-6 sm:p-8 flex items-center justify-between gap-6 reveal">
       <div>
-        <p class="font-hand text-xl text-ochre leading-none mb-1">conversemos</p>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-paper">Hablemos</h1>
-        <p class="text-sm sm:text-base text-[#d2b9b2] mt-2 max-w-xl">
+        <p class="text-sm sm:text-base text-[#5a2b31] mt-2 max-w-xl">
           Disponible para proyectos de desarrollo web/móvil, integraciones de IA y colaboración en ingeniería de software.
         </p>
       </div>
-      <div class="hidden sm:block w-24 h-24 rounded-2xl bg-paper border-2 border-[#420810] overflow-hidden shrink-0 rotate-[3deg] shadow-[4px_4px_0_rgba(112,2,15,0.75)]">
+      <div class="hidden sm:block w-24 h-24 rounded-2xl bg-rosewood border-2 border-rosewood/20 overflow-hidden shrink-0 rotate-[3deg] shadow-[4px_4px_0_rgba(112,2,15,0.75)]">
         <img
           src={personalInfo.avatar}
           alt="Avatar de Flavio"
@@ -47,18 +47,25 @@ import { personalInfo } from '../data';
         </div>
         <div class="bento-card p-6 space-y-2.5 text-sm font-mono">
           <h2 class="text-sm font-bold text-paper font-display mb-1">Perfiles</h2>
-          <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" class="block px-3.5 py-2.5 rounded-xl bg-paper/[0.03] border border-paper/12 hover:border-ochre/40 text-[#ecdad4] transition-colors">
+          <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" class="block px-3.5 py-2.5 rounded-xl bg-paper/[0.03] border border-paper/12 hover:border-ochre/40 text-[#381016] transition-colors">
             GitHub · @Flavvgarcia ↗
           </a>
-          <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" class="block px-3.5 py-2.5 rounded-xl bg-paper/[0.03] border border-paper/12 hover:border-ochre/40 text-[#ecdad4] transition-colors">
+          <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" class="block px-3.5 py-2.5 rounded-xl bg-paper/[0.03] border border-paper/12 hover:border-ochre/40 text-[#381016] transition-colors">
             LinkedIn · Flavio García Herrera ↗
           </a>
         </div>
         <div class="bento-card p-6 space-y-1">
-          <p class="text-xs font-mono text-[#b2938c]">Ubicación</p>
+        <div data-ubicacion-grid class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+          <div class="min-w-0 space-y-1">
+            <p class="text-xs font-mono text-[#744549]">Ubicación</p>
           <p class="text-sm font-semibold text-paper">{personalInfo.location}</p>
-          <p class="text-xs font-mono text-[#d2b9b2]">Hora local: <LiveClock client:load /></p>
+          <p class="text-xs font-mono text-[#5a2b31]">Hora local: <LiveClock client:load /></p>
+          </div>
+          <div class="w-full sm:w-[236px] shrink-0 flex justify-center">
+            <Globe client:visible variant="compact" showClock={false} />
+          </div>
         </div>
+      </div>
       </div>
     </div>
   </main>

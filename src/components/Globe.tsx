@@ -1,200 +1,338 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import createGlobe from 'cobe';
 
-const DOTS: [number, number][] = [
-  [58, -110], [54, -120], [54, -104], [50, -118], [50, -106], [50, -94],
-  [48, -122], [46, -112], [46, -98], [46, -86], [44, -76],
-  [42, -122], [42, -110], [42, -96], [42, -84], [40, -76],
-  [38, -120], [38, -108], [38, -96], [38, -86], [36, -116],
-  [34, -112], [34, -102], [34, -90], [34, -82], [32, -108],
-  [30, -104], [30, -94], [28, -106], [28, -98], [26, -102],
-  [24, -106], [24, -100], [22, -104], [21, -98], [20, -101],
-  [19, -99], [18, -96], [17, -92], [15, -88], [13, -86], [10, -84], [8, -80],
-  [6, -74], [4, -72], [0, -76], [-6, -74], [-12, -70], [-18, -68], [-24, -64],
-  [52, -2], [48, 4], [42, -4], [40, 14], [50, 14], [58, 12], [32, 30], [18, 16]
-];
+interface GlobeProps {
+  variant?: 'feature' | 'compact';
+  showClock?: boolean;
+  className?: string;
+}
 
-export default function Globe() {
+const MORELIA = {
+  lat: 19.706,
+  lng: -101.195,
+  label: 'Morelia, Mich.',
+  coords: '19.7060° N · 101.1950° W',
+};
+
+function locationToAngles(lat: number, lng: number): [number, number] {
+  return [
+    Math.PI - ((lng * Math.PI) / 180 - Math.PI / 2),
+    (lat * Math.PI) / 180,
+  ];
+}
+
+function normalizeDelta(target: number, current: number): number {
+  let diff = (target - current) % (Math.PI * 2);
+  if (diff > Math.PI) diff -= Math.PI * 2;
+  if (diff < -Math.PI) diff += Math.PI * 2;
+  return diff;
+}
+
+const [TARGET_PHI, TARGET_THETA] = locationToAngles(MORELIA.lat, MORELIA.lng);
+
+export default function Globe({
+  variant = 'feature',
+  showClock = false,
+  className = '',
+}: GlobeProps) {
+  const isCompact = variant === 'compact';
+  const maxPx = isCompact ? 216 : 268;
+
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  const phiRef = useRef(TARGET_PHI);
+  const thetaRef = useRef(TARGET_THETA);
+  const sizeRef = useRef(0);
+  const pointerRef = useRef<{ x: number; y: number } | null>(null);
+  const focusRef = useRef(false);
+  const autoRotateRef = useRef(false);
+  const centeredRef = useRef(true);
+
+  const [autoRotate, setAutoRotate] = useState(false);
+  const [isCentered, setIsCentered] = useState(true);
+  const [localTime, setLocalTime] = useState('');
+
+  useEffect(() => {
+    autoRotateRef.current = autoRotate;
+  }, [autoRotate]);
+
+  useEffect(() => {
+    if (!showClock) return;
+    const fmt = new Intl.DateTimeFormat('es-MX', {
+      timeZone: 'America/Mexico_City',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    });
+    const tick = () => setLocalTime(fmt.format(new Date()));
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, [showClock]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const wrapper = wrapperRef.current;
+    if (!canvas || !wrapper) return;
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let raf = 0;
-    let lon0 = -101;
-    let lat0 = 24;
-    let dragging = false;
-    let lastX = 0;
-    let lastY = 0;
-    let t = 0;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const project = (lat: number, lon: number, r: number, cx: number, cy: number) => {
-      const phi = (lat * Math.PI) / 180;
-      const dLon = ((lon - lon0) * Math.PI) / 180;
-      const phi0 = (lat0 * Math.PI) / 180;
-      return {
-        x: cx + r * Math.cos(phi) * Math.sin(dLon),
-        y: cy - r * (Math.cos(phi0) * Math.sin(phi) - Math.sin(phi0) * Math.cos(phi) * Math.cos(dLon)),
-        z: Math.sin(phi0) * Math.sin(phi) + Math.cos(phi0) * Math.cos(phi) * Math.cos(dLon)
-      };
+    let globe: ReturnType<typeof createGlobe> | null = null;
+    let rafId = 0;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const mountGlobe = (pixelSize: number) => {
+      if (pixelSize < 40) return;
+      sizeRef.current = pixelSize;
+      if (globe) return;
+
+      canvas.width = Math.round(pixelSize * dpr);
+      canvas.height = Math.round(pixelSize * dpr);
+
+      // Esfera guinda profunda (dark: 1) para recortarse nítida sobre tarjeta crema
+      globe = createGlobe(canvas, {
+        devicePixelRatio: dpr,
+        width: Math.round(pixelSize * dpr),
+        height: Math.round(pixelSize * dpr),
+        phi: phiRef.current,
+        theta: thetaRef.current,
+        dark: 1,
+        diffuse: 1.35,
+        mapSamples: 18000,
+        mapBrightness: 5.8,
+        baseColor: [0.56, 0.21, 0.25],
+        markerColor: [0.99, 0.90, 0.85],
+        glowColor: [0.94, 0.72, 0.71],
+        opacity: 1,
+        markers: [
+          {
+            location: [MORELIA.lat, MORELIA.lng],
+            size: isCompact ? 0.085 : 0.075,
+          },
+        ],
+        onRender: (state) => {
+          if (focusRef.current) {
+            if (prefersReduced) {
+              phiRef.current = TARGET_PHI;
+              thetaRef.current = TARGET_THETA;
+              focusRef.current = false;
+              if (!centeredRef.current) {
+                centeredRef.current = true;
+                setIsCentered(true);
+              }
+            } else {
+              const dPhi = normalizeDelta(TARGET_PHI, phiRef.current);
+              const dTheta = TARGET_THETA - thetaRef.current;
+              phiRef.current += dPhi * 0.11;
+              thetaRef.current += dTheta * 0.11;
+              if (Math.abs(dPhi) < 0.003 && Math.abs(dTheta) < 0.003) {
+                phiRef.current = TARGET_PHI;
+                thetaRef.current = TARGET_THETA;
+                focusRef.current = false;
+                if (!centeredRef.current) {
+                  centeredRef.current = true;
+                  setIsCentered(true);
+                }
+              }
+            }
+          } else if (
+            !pointerRef.current &&
+            autoRotateRef.current &&
+            !prefersReduced
+          ) {
+            phiRef.current += 0.0032;
+            const dist =
+              Math.abs(normalizeDelta(TARGET_PHI, phiRef.current)) +
+              Math.abs(TARGET_THETA - thetaRef.current);
+            const near = dist < 0.18;
+            if (near !== centeredRef.current) {
+              centeredRef.current = near;
+              setIsCentered(near);
+            }
+          }
+
+          const currentSize = sizeRef.current || pixelSize;
+          state.phi = phiRef.current;
+          state.theta = thetaRef.current;
+          state.width = Math.round(currentSize * dpr);
+          state.height = Math.round(currentSize * dpr);
+        },
+      });
     };
 
-    const renderFrame = () => {
+    const measure = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(rect.width, 1);
-      const h = Math.max(rect.height, 1);
-      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-      }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-
-      const cx = w * 0.56;
-      const cy = h * 1.12;
-      const r = Math.min(w * 0.72, h * 1.38);
-
-      const halo = ctx.createRadialGradient(cx, cy, r * 0.85, cx, cy, r * 1.24);
-      halo.addColorStop(0, 'rgba(217, 155, 78, 0.25)');
-      halo.addColorStop(0.45, 'rgba(180, 120, 55, 0.08)');
-      halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = halo;
-      ctx.beginPath();
-      ctx.arc(cx, cy, r * 1.24, 0, Math.PI * 2);
-      ctx.fill();
-
-      const sphere = ctx.createRadialGradient(cx - r * 0.2, cy - r * 0.75, r * 0.1, cx, cy, r);
-      sphere.addColorStop(0, '#2a2016');
-      sphere.addColorStop(0.65, '#12100e');
-      sphere.addColorStop(1, '#09090b');
-      ctx.fillStyle = sphere;
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(245, 195, 130, 0.22)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-
-      ctx.strokeStyle = 'rgba(255, 220, 180, 0.06)';
-      for (let lat = -40; lat <= 60; lat += 20) {
-        ctx.beginPath();
-        let started = false;
-        for (let lon = -180; lon <= 180; lon += 6) {
-          const p = project(lat, lon, r, cx, cy);
-          if (p.z > 0) {
-            if (!started) { ctx.moveTo(p.x, p.y); started = true; }
-            else ctx.lineTo(p.x, p.y);
-          } else started = false;
-        }
-        ctx.stroke();
-      }
-      for (let lon = -180; lon < 180; lon += 30) {
-        ctx.beginPath();
-        let started = false;
-        for (let lat = -60; lat <= 80; lat += 6) {
-          const p = project(lat, lon, r, cx, cy);
-          if (p.z > 0) {
-            if (!started) { ctx.moveTo(p.x, p.y); started = true; }
-            else ctx.lineTo(p.x, p.y);
-          } else started = false;
-        }
-        ctx.stroke();
-      }
-
-      for (const [lat, lon] of DOTS) {
-        const p = project(lat, lon, r, cx, cy);
-        if (p.z > 0.05) {
-          ctx.fillStyle = `rgba(225, 190, 145, ${0.22 + p.z * 0.45})`;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      const m = project(19.7, -101.2, r, cx, cy);
-      if (m.z > 0) {
-        const pulse = reduceMotion ? 7 : 5 + Math.abs(Math.sin(t * 2)) * 7;
-        ctx.strokeStyle = 'rgba(245, 178, 90, 0.48)';
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.arc(m.x, m.y, pulse, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.fillStyle = '#fbbf24';
-        ctx.shadowBlur = reduceMotion ? 0 : 12;
-        ctx.shadowColor = '#f59e0b';
-        ctx.beginPath();
-        ctx.arc(m.x, m.y, 3.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.shadowBlur = 0;
+      const measured = Math.floor(Math.min(rect.width, rect.height));
+      if (measured >= 40) {
+        sizeRef.current = measured;
+        if (!globe) mountGlobe(measured);
       }
     };
 
-    const tick = () => {
-      t += 0.015;
-      if (!dragging) {
-        lon0 += (-101 + Math.sin(t * 0.4) * 8 - lon0) * 0.015;
-        lat0 += (24 - lat0) * 0.02;
-      }
-      renderFrame();
-      raf = requestAnimationFrame(tick);
-    };
+    measure();
+    rafId = window.requestAnimationFrame(measure);
 
-    const onDown = (e: PointerEvent) => {
-      dragging = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      canvas.setPointerCapture(e.pointerId);
-    };
-    const onMove = (e: PointerEvent) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      lon0 -= dx * 0.45;
-      lat0 = Math.max(-45, Math.min(60, lat0 + dy * 0.35));
-      if (reduceMotion) renderFrame();
-    };
-    const onUp = (e: PointerEvent) => {
-      if (!dragging) return;
-      dragging = false;
-      try { canvas.releasePointerCapture(e.pointerId); } catch {}
-    };
-    const onResize = () => {
-      if (reduceMotion) renderFrame();
-    };
-
-    canvas.addEventListener('pointerdown', onDown);
-    canvas.addEventListener('pointermove', onMove);
-    canvas.addEventListener('pointerup', onUp);
-    canvas.addEventListener('pointercancel', onUp);
-    window.addEventListener('resize', onResize);
-
-    if (reduceMotion) {
-      renderFrame();
-    } else {
-      raf = requestAnimationFrame(tick);
-    }
+    const ro = new ResizeObserver(() => measure());
+    ro.observe(wrapper);
 
     return () => {
-      if (raf) cancelAnimationFrame(raf);
-      canvas.removeEventListener('pointerdown', onDown);
-      canvas.removeEventListener('pointermove', onMove);
-      canvas.removeEventListener('pointerup', onUp);
-      canvas.removeEventListener('pointercancel', onUp);
-      window.removeEventListener('resize', onResize);
+      window.cancelAnimationFrame(rafId);
+      ro.disconnect();
+      if (globe) {
+        globe.destroy();
+        globe = null;
+      }
     };
-  }, []);
+  }, [isCompact, maxPx]);
+
+  const handlePointerDown = (e: ReactPointerEvent<HTMLCanvasElement>) => {
+    pointerRef.current = { x: e.clientX, y: e.clientY };
+    focusRef.current = false;
+    autoRotateRef.current = false;
+    if (autoRotate) setAutoRotate(false);
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e: ReactPointerEvent<HTMLCanvasElement>) => {
+    if (!pointerRef.current) return;
+    const dx = e.clientX - pointerRef.current.x;
+    const dy = e.clientY - pointerRef.current.y;
+    pointerRef.current = { x: e.clientX, y: e.clientY };
+
+    phiRef.current += dx * 0.0085;
+    thetaRef.current = Math.max(
+      -1.05,
+      Math.min(1.05, thetaRef.current + dy * 0.0065)
+    );
+
+    const dist =
+      Math.abs(normalizeDelta(TARGET_PHI, phiRef.current)) +
+      Math.abs(TARGET_THETA - thetaRef.current);
+    const near = dist < 0.16;
+    if (near !== centeredRef.current) {
+      centeredRef.current = near;
+      setIsCentered(near);
+    }
+  };
+
+  const endPointer = () => {
+    pointerRef.current = null;
+  };
+
+  const centerOnMorelia = () => {
+    setAutoRotate(false);
+    autoRotateRef.current = false;
+    focusRef.current = true;
+  };
+
+  const toggleRotate = () => {
+    focusRef.current = false;
+    setAutoRotate((prev) => !prev);
+  };
 
   return (
-    <canvas
-      ref={canvasRef}
-      aria-label="Globo interactivo centrado en Morelia, Michoacán"
-      className="w-full h-full block cursor-grab active:cursor-grabbing touch-none"
-    />
+    <div className={`w-full flex flex-col items-center select-none ${className}`}>
+      {showClock && (
+        <div className="w-full flex items-center justify-between gap-2 mb-2 px-1">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#8c523c]">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#70020f] opacity-60" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#70020f]" />
+            </span>
+            Atlas · MX
+          </span>
+          <span className="font-mono text-[11px] tabular-nums text-[#5a2b31]">
+            {localTime ? `${localTime} CST` : 'UTC-6'}
+          </span>
+        </div>
+      )}
+
+      {/* Marco circular ajustado al contorno del globo */}
+      <div
+        ref={wrapperRef}
+        className="relative w-full flex items-center justify-center"
+        style={{ maxWidth: `${maxPx}px`, aspectRatio: '1 / 1' }}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-1.5 rounded-full border border-dashed border-[#70020f]/25"
+        />
+
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-0.5 left-1/2 -translate-x-1/2 font-display text-[10px] font-semibold text-[#70020f]/75 bg-[#fcf7f2] px-1 rounded leading-none"
+        >
+          N
+        </span>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-0.5 left-1/2 -translate-x-1/2 font-display text-[10px] font-semibold text-[#70020f]/75 bg-[#fcf7f2] px-1 rounded leading-none"
+        >
+          S
+        </span>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-0.5 top-1/2 -translate-y-1/2 font-display text-[10px] font-semibold text-[#70020f]/75 bg-[#fcf7f2] px-0.5 rounded leading-none"
+        >
+          O
+        </span>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-0.5 top-1/2 -translate-y-1/2 font-display text-[10px] font-semibold text-[#70020f]/75 bg-[#fcf7f2] px-0.5 rounded leading-none"
+        >
+          E
+        </span>
+
+        <canvas
+          ref={canvasRef}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={endPointer}
+          onPointerCancel={endPointer}
+          onDoubleClick={centerOnMorelia}
+          aria-label="Globo terráqueo interactivo centrado en Morelia, Michoacán. Arrastra para girar o haz doble clic para centrar."
+          className="relative z-10 w-[88%] h-[88%] cursor-grab active:cursor-grabbing touch-none rounded-full drop-shadow-[0_12px_22px_rgba(112,2,15,0.22)]"
+        />
+      </div>
+
+      <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+        <button
+          type="button"
+          onClick={centerOnMorelia}
+          title="Centrar en Morelia, Michoacán"
+          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
+            isCentered
+              ? 'bg-[#70020f] border-[#70020f] text-[#fcf7f2] shadow-[2px_2px_0_rgba(112,2,15,0.25)]'
+              : 'bg-[#f4e8dc] border-[#70020f]/25 text-[#2b0a10] hover:border-[#70020f] hover:text-[#70020f]'
+          }`}
+        >
+          <span
+            aria-hidden="true"
+            className={`inline-block h-1.5 w-1.5 rounded-full ${
+              isCentered ? 'bg-[#f7b5b3]' : 'bg-[#70020f]'
+            }`}
+          />
+          {isCentered ? MORELIA.label : 'Volver a Morelia ↺'}
+        </button>
+
+        <button
+          type="button"
+          onClick={toggleRotate}
+          aria-pressed={autoRotate}
+          className="inline-flex items-center gap-1 rounded-full border border-[#70020f]/20 bg-[#f4e8dc] px-2.5 py-1 font-mono text-[11px] text-[#5a2b31] hover:border-[#70020f]/55 hover:text-[#70020f] transition-colors cursor-pointer"
+        >
+          {autoRotate ? 'Pausar' : 'Girar'}
+        </button>
+      </div>
+
+      <p className="mt-1.5 font-mono text-[10px] text-[#825558] text-center">
+        {isCompact ? MORELIA.coords : `${MORELIA.coords} · Arrastra para explorar`}
+      </p>
+    </div>
   );
 }

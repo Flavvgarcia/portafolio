@@ -15,53 +15,32 @@
 
 @layer base {
   ::selection {
-    background-color: rgba(247, 181, 179, 0.34);
-    color: #f7ebe5;
+    background-color: rgba(112, 2, 15, 0.18);
+    color: #2b0a10;
   }
 
   :root {
-    color-scheme: dark;
+    color-scheme: light;
+    --color-paper: #2b0a10;
+    --color-ink: #f1e4d6;
+    --color-card: #fcf7f2;
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: #11080a;
+    background-color: #f1e4d6;
   }
 
   /* Fondo multicapa: luz cálida + puntos en intersecciones + vichy Rosewood + trama twill */
   body {
     font-family: var(--font-sans);
-    background-color: #11080a;
+    background-color: #f1e4d6;
     background-image:
-      radial-gradient(ellipse 65% 45% at 10% 8%, rgba(112, 2, 15, 0.4), transparent 62%),
-      radial-gradient(ellipse 55% 42% at 90% 6%, rgba(247, 181, 179, 0.13), transparent 58%),
-      radial-gradient(ellipse 52% 38% at 50% 100%, rgba(212, 162, 136, 0.08), transparent 62%),
-      radial-gradient(rgba(247, 235, 229, 0.09) 1px, transparent 1px),
-      repeating-linear-gradient(
-        90deg,
-        rgba(112, 2, 15, 0.11) 0px,
-        rgba(112, 2, 15, 0.11) 28px,
-        transparent 28px,
-        transparent 56px
-      ),
-      repeating-linear-gradient(
-        0deg,
-        rgba(112, 2, 15, 0.09) 0px,
-        rgba(112, 2, 15, 0.09) 28px,
-        transparent 28px,
-        transparent 56px
-      ),
-      repeating-linear-gradient(
-        45deg,
-        rgba(247, 181, 179, 0.025) 0px,
-        rgba(247, 181, 179, 0.025) 1px,
-        transparent 1px,
-        transparent 6px
-      );
-    background-size: auto, auto, auto, 28px 28px, auto, auto, auto;
-    background-position: 0 0, 0 0, 0 0, -14px -14px, 0 0, 0 0, 0 0;
+      radial-gradient(ellipse 72% 48% at 10% 0%, rgba(112, 2, 15, 0.055), transparent 60%),
+      radial-gradient(ellipse 68% 48% at 92% 6%, rgba(247, 181, 179, 0.36), transparent 58%),
+      radial-gradient(ellipse 72% 48% at 48% 100%, rgba(212, 162, 136, 0.28), transparent 64%);
     background-attachment: fixed;
-    color: #f7ebe5;
+    color: #2b0a10;
   }
 
   /* Grano táctil tipo papel prensado / arena cálida */
@@ -71,7 +50,7 @@
     inset: 0;
     pointer-events: none;
     z-index: 40;
-    opacity: 0.055;
+    opacity: 0.032;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='1'/%3E%3C/svg%3E");
   }
 
@@ -80,7 +59,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #f7b5b3;
+    outline: 2px solid #70020f;
     outline-offset: 2px;
   }
 }
@@ -90,26 +69,10 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  background-color: #11080a;
+  background-color: #f1e4d6;
   background-image:
-    radial-gradient(ellipse 65% 45% at 10% 8%, rgba(112, 2, 15, 0.34), transparent 62%),
-    radial-gradient(rgba(247, 235, 229, 0.065) 1px, transparent 1px),
-    repeating-linear-gradient(
-      90deg,
-      rgba(112, 2, 15, 0.09) 0px,
-      rgba(112, 2, 15, 0.09) 28px,
-      transparent 28px,
-      transparent 56px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      rgba(112, 2, 15, 0.08) 0px,
-      rgba(112, 2, 15, 0.08) 28px,
-      transparent 28px,
-      transparent 56px
-    );
-  background-size: auto, 28px 28px, auto, auto;
-  background-position: 0 0, -14px -14px, 0 0, 0 0;
+    radial-gradient(ellipse 68% 48% at 92% 6%, rgba(247, 181, 179, 0.3), transparent 58%),
+    radial-gradient(ellipse 72% 48% at 48% 100%, rgba(212, 162, 136, 0.24), transparent 64%);
   transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s ease;
 }
 
@@ -158,26 +121,12 @@
     position: relative;
     overflow: hidden;
     border-radius: 1rem;
-    border: 1px solid rgba(247, 235, 229, 0.12);
-    background-color: #1b0e11;
+    border: 1px solid rgba(112, 2, 15, 0.14);
+    background-color: #fcf7f2;
     background-image:
-      radial-gradient(ellipse 90% 55% at 50% -10%, rgba(247, 181, 179, 0.06), transparent 60%),
-      repeating-linear-gradient(
-        -45deg,
-        rgba(247, 235, 229, 0.018) 0px,
-        rgba(247, 235, 229, 0.018) 1px,
-        transparent 1px,
-        transparent 8px
-      ),
-      repeating-linear-gradient(
-        45deg,
-        rgba(212, 162, 136, 0.016) 0px,
-        rgba(212, 162, 136, 0.016) 1px,
-        transparent 1px,
-        transparent 12px
-      ),
-      linear-gradient(180deg, rgba(32, 16, 20, 0.96) 0%, rgba(19, 9, 12, 0.98) 100%);
-    box-shadow: inset 0 1px 0 0 rgba(247, 235, 229, 0.065), 0 8px 24px -18px rgba(0, 0, 0, 0.92);
+      radial-gradient(ellipse 90% 58% at 50% -12%, rgba(247, 181, 179, 0.16), transparent 64%),
+      linear-gradient(180deg, #fdf9f5 0%, #f7eee5 100%);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.85), 0 10px 26px -18px rgba(112, 2, 15, 0.22);
   }
 
   .bento-link {
@@ -185,39 +134,24 @@
   }
 
   .bento-link:hover {
-    border-color: rgba(247, 181, 179, 0.56);
+    border-color: rgba(112, 2, 15, 0.5);
     transform: translate(-2px, -2px);
     box-shadow:
-      4px 4px 0 0 rgba(112, 2, 15, 0.78),
-      inset 0 1px 0 0 rgba(247, 181, 179, 0.14),
-      0 16px 32px -20px rgba(0, 0, 0, 0.95);
+      4px 4px 0 0 #70020f,
+      0 16px 30px -20px rgba(112, 2, 15, 0.28);
   }
 
   /* Portada estilo hoja de cuaderno rayado sobre tela vino */
   .hero-glow {
-    background-color: #1d0f12;
+    background-color: #fbf4ec;
     background-image:
-      radial-gradient(circle at 8% 30%, rgba(112, 2, 15, 0.42), transparent 50%),
-      radial-gradient(circle at 92% 15%, rgba(212, 162, 136, 0.16), transparent 46%),
-      repeating-linear-gradient(
-        135deg,
-        rgba(247, 181, 179, 0.028) 0px,
-        rgba(247, 181, 179, 0.028) 1px,
-        transparent 1px,
-        transparent 10px
-      ),
-      repeating-linear-gradient(
-        0deg,
-        rgba(212, 162, 136, 0.05) 0px,
-        rgba(212, 162, 136, 0.05) 1px,
-        transparent 1px,
-        transparent 30px
-      ),
-      linear-gradient(180deg, rgba(35, 17, 21, 0.97) 0%, rgba(18, 9, 11, 0.99) 100%);
+      radial-gradient(circle at 8% 22%, rgba(247, 181, 179, 0.32), transparent 48%),
+      radial-gradient(circle at 92% 18%, rgba(212, 162, 136, 0.26), transparent 44%),
+      linear-gradient(180deg, #fdf8f3 0%, #f5eade 100%);
   }
 
   .sketch-divider {
-    border-top: 1px dashed rgba(212, 162, 136, 0.28);
+    border-top: 1px dashed rgba(112, 2, 15, 0.22);
   }
 
   /* Sticker de cartulina de algodón prensado */
@@ -231,7 +165,7 @@
     box-shadow:
       5px 5px 0 0 rgba(112, 2, 15, 0.85),
       inset 0 0 0 1px rgba(255, 255, 255, 0.35),
-      0 14px 28px -12px rgba(0, 0, 0, 0.85);
+      0 14px 28px -12px rgba(43, 10, 16, 0.45);
   }
 
   /* Washi tape con patrón gingham/vichy */
@@ -276,10 +210,10 @@
   .skeleton-bar {
     background: linear-gradient(
       90deg,
-      rgba(247, 235, 229, 0.055) 25%,
-      rgba(247, 181, 179, 0.18) 50%,
-      rgba(212, 162, 136, 0.09) 65%,
-      rgba(247, 235, 229, 0.055) 75%
+      rgba(112, 2, 15, 0.06) 25%,
+      rgba(247, 181, 179, 0.32) 50%,
+      rgba(212, 162, 136, 0.18) 65%,
+      rgba(112, 2, 15, 0.06) 75%
     );
     background-size: 220% 100%;
     animation: shimmer 1.3s ease-in-out infinite;
@@ -304,18 +238,7 @@
   }
 
   /* Sello de marca en Navbar con efecto de inversión táctil */
-  .brand-stamp {
-    box-shadow: 2px 2px 0 0 rgba(112, 2, 15, 0.85);
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 0.24s ease,
-      border-color 0.24s ease,
-      box-shadow 0.24s ease;
-  }
 
-  .group:hover .brand-stamp {
-    transform: rotate(-6deg) scale(1.06);
-    box-shadow: 3px 3px 0 0 rgba(247, 181, 179, 0.45);
-  }
 
   .exlibris-ring {
     animation: exlibrisSpin 26s linear infinite;
@@ -336,6 +259,126 @@
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
+
+/* theme-beige-overrides */
+.text-ochre,
+.hover\:text-ochre:hover,
+.group:hover .group-hover\:text-ochre { color: #70020f; }
+.text-crimson { color: #8c523c; }
+.bg-ochre,
+.hover\:bg-ochre:hover { color: #2b070c !important; }
+.bg-ochre\/10 { background-color: rgba(247, 181, 179, 0.3); }
+.border-ochre\/25,
+.border-ochre\/30,
+.border-ochre\/40 { border-color: rgba(112, 2, 15, 0.24); }
+a:has(.exlibris-ring) { background-color: #fcf6f0 !important; }
+.hero-watermark { opacity: 0.048; filter: none; }
+.bento-card.dark-console,
+.dark-console {
+  --color-paper: #f7ebe5;
+  --color-ink: #11080a;
+  background-color: #1c080c !important;
+  background-image: linear-gradient(180deg, #240b10 0%, #160609 100%) !important;
+  border-color: rgba(112, 2, 15, 0.32) !important;
+  color: #f7ebe5 !important;
+}
+.dark-console .text-ochre,
+.dark-console .hover\:text-ochre:hover { color: #f7b5b3; }
+.dark-console .text-crimson { color: #d4a288; }
+/* /theme-beige-overrides */
+
+/* logo-avatar-fix */
+.brand-stamp {
+  background-color: #ffffff !important;
+  border: 2px solid #70020f !important;
+  box-shadow: 2px 2px 0 0 rgba(112, 2, 15, 0.85) !important;
+}
+.group:hover .brand-stamp {
+  background-color: #70020f !important;
+  border-color: #70020f !important;
+}
+.sticker-paper {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 2px solid #70020f !important;
+}
+:where(div, span, figure):has(> img[src*="avatar-flavio"]) {
+  background-color: #ffffff !important;
+}
+:where(div, span, figure):has(> img[src*="avatar-flavio"]) > img[src*="avatar-flavio"] {
+  mix-blend-mode: multiply;
+}
+/* /logo-avatar-fix */
+
+/* active-pill-fix */
+:where(button, a, [role="tab"])[class~="bg-paper"]:not(.dark-console *):not(.sticker-paper),
+:where(button, [role="tab"])[class~="bg-rosewood"]:not(.dark-console *) {
+  background-color: #70020f !important;
+  border-color: #70020f !important;
+  color: #fcf7f2 !important;
+}
+/* /active-pill-fix */
+
+/* home-polish-fix */
+[data-dev-terminal],
+.dark-console {
+  --color-paper: #2b0a10;
+  --color-ink: #fcf7f2;
+  background-color: #fcf7f2 !important;
+  background-image: linear-gradient(180deg, #fdfaf6 0%, #f5ebe1 100%) !important;
+  border: 1.5px solid #70020f !important;
+  box-shadow: 4px 4px 0 0 rgba(112, 2, 15, 0.85) !important;
+  color: #2b0a10 !important;
+}
+[data-dev-terminal] > div:first-child,
+.dark-console > div:first-child {
+  background-color: #f3e5da !important;
+  border-bottom: 1px solid rgba(112, 2, 15, 0.2) !important;
+}
+[data-dev-terminal] > div:not(:first-child),
+.dark-console > div:not(:first-child) {
+  background-color: transparent !important;
+}
+[data-dev-terminal] :is(form, div, label):has(> input),
+.dark-console :is(form, div, label):has(> input) {
+  background-color: #ffffff !important;
+  border: 1px solid rgba(112, 2, 15, 0.26) !important;
+  border-radius: 0.6rem !important;
+}
+[data-dev-terminal] :is(form, div, label):has(> input):focus-within,
+.dark-console :is(form, div, label):has(> input):focus-within {
+  border-color: #70020f !important;
+  box-shadow: 0 0 0 3px rgba(247, 181, 179, 0.38) !important;
+}
+[data-dev-terminal] input,
+.dark-console input {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: #2b0a10 !important;
+}
+[data-dev-terminal] input::placeholder,
+.dark-console input::placeholder {
+  color: #825558 !important;
+}
+[data-dev-terminal] button,
+.dark-console button {
+  background-color: #f4e8dc !important;
+  border: 1px solid rgba(112, 2, 15, 0.25) !important;
+  color: #2b0a10 !important;
+  box-shadow: none !important;
+}
+[data-dev-terminal] button:hover,
+.dark-console button:hover {
+  background-color: #70020f !important;
+  border-color: #70020f !important;
+  color: #fcf7f2 !important;
+}
+.hero-watermark {
+  opacity: 0.048 !important;
+}
+/* /home-polish-fix */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -349,7 +392,7 @@
 
   .skeleton-bar {
     animation: none;
-    background: rgba(247, 235, 229, 0.09);
+    background: rgba(112, 2, 15, 0.1);
   }
 
   .bento-link:hover {

@@ -8,8 +8,6 @@ import Experience from '../components/Experience.astro';
 import Engineering from '../components/Engineering.astro';
 import Contact from '../components/Contact.astro';
 import DevTerminal from '../components/DevTerminal';
-import Globe from '../components/Globe';
-import LiveClock from '../components/LiveClock';
 import { personalInfo } from '../data';
 ---
 <Layout>
@@ -38,19 +36,7 @@ import { personalInfo } from '../data';
         <div class="lg:col-span-4">
           <Engineering />
         </div>
-        <section class="lg:col-span-4 bento-card relative min-h-[210px] overflow-hidden">
-          <div class="absolute inset-0">
-            <Globe client:load />
-          </div>
-          <span class="absolute top-3 right-3 font-hand text-base px-2 py-0.5 rounded-lg bg-ink/75 border border-paper/15 text-ochre pointer-events-none">
-            arrastra el planeta
-          </span>
-          <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-ink/95 via-ink/55 to-transparent pointer-events-none">
-            <p class="text-sm font-semibold text-paper">{personalInfo.location}</p>
-            <p class="text-xs font-mono text-[#d2b9b2] mt-0.5">Hora local: <LiveClock client:load /></p>
-          </div>
-        </section>
-      </div>
+</div>
     </section>
 
     <Contact />

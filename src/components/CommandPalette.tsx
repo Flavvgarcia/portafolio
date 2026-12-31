@@ -31,8 +31,8 @@ export default function CommandPalette({ projects, email, github, linkedin }: Pr
 
   const items = useMemo<Item[]>(() => [
     { id: 'home', label: 'Inicio', hint: '/', kind: 'route', href: '/' },
-    { id: 'proj', label: 'Proyectos', hint: '/proyectos', kind: 'route', href: '/proyectos' },
     { id: 'about', label: 'Sobre mí', hint: '/sobre-mi', kind: 'route', href: '/sobre-mi' },
+    { id: 'proj', label: 'Proyectos', hint: '/proyectos', kind: 'route', href: '/proyectos' },
     { id: 'contact', label: 'Contacto', hint: '/contacto', kind: 'route', href: '/contacto' },
     ...projects.map((p) => ({
       id: `p-${p.slug}`,
@@ -143,7 +143,7 @@ export default function CommandPalette({ projects, email, github, linkedin }: Pr
                     onMouseEnter={() => setActive(idx)}
                     onClick={() => runItem(item)}
                     className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm transition-colors cursor-pointer ${
-                      idx === active ? 'bg-amber-400/15 text-amber-100 border border-amber-300/30' : 'text-stone-200 border border-transparent hover:bg-white/5'
+                      idx === active ? 'bg-ochre/15 text-ochre border border-ochre/30' : 'text-stone-200 border border-transparent hover:bg-white/5'
                     }`}
                   >
                     <span className="truncate font-medium">{item.label}</span>

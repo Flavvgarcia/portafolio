@@ -7,8 +7,12 @@ interface Props {
   compact?: boolean;
 }
 
-export default function AvatarSticker({ name, avatarSrc, photoSrc, compact = false }: Props) {
-  const [mode, setMode] = useState<'dibujo' | 'foto'>('dibujo');
+interface AvatarStickerProps {
+  defaultMode?: 'dibujo' | 'foto';
+}
+
+export default function AvatarSticker({ name, avatarSrc, photoSrc, compact = false, defaultMode = 'dibujo' }: Props) {
+  const [mode, setMode] = useState<'dibujo' | 'foto'>(defaultMode);
   const [avatarFailed, setAvatarFailed] = useState(false);
 
   const showingDrawing = mode === 'dibujo' && !avatarFailed;
@@ -66,8 +70,8 @@ export default function AvatarSticker({ name, avatarSrc, photoSrc, compact = fal
             aria-pressed={mode === 'dibujo'}
             className={`px-3 py-1 rounded-full text-[11px] font-mono transition-colors cursor-pointer ${
               mode === 'dibujo'
-                ? 'bg-paper text-[#2b070c] font-semibold'
-                : 'text-[#c7aba4] hover:text-paper'
+                ? 'bg-rosewood text-[#fcf7f2] font-semibold'
+                : 'text-[#68383d] hover:text-paper'
             }`}
           >
             Dibujo
@@ -78,8 +82,8 @@ export default function AvatarSticker({ name, avatarSrc, photoSrc, compact = fal
             aria-pressed={mode === 'foto'}
             className={`px-3 py-1 rounded-full text-[11px] font-mono transition-colors cursor-pointer ${
               mode === 'foto'
-                ? 'bg-paper text-[#2b070c] font-semibold'
-                : 'text-[#c7aba4] hover:text-paper'
+                ? 'bg-rosewood text-[#fcf7f2] font-semibold'
+                : 'text-[#68383d] hover:text-paper'
             }`}
           >
             Foto

@@ -40,7 +40,7 @@ const sections = [
 <Layout title={`${project.title} — Flavio García Herrera`} description={project.summary}>
   <Navbar />
   <main id="contenido" class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 space-y-6 pb-6">
-    <nav aria-label="Ruta de navegación" class="text-xs font-mono text-[#b2938c]">
+    <nav aria-label="Ruta de navegación" class="text-xs font-mono text-[#744549]">
       <ol class="flex flex-wrap items-center gap-2">
         <li><a href="/" data-astro-prefetch class="hover:text-paper transition-colors">Inicio</a></li>
         <li aria-hidden="true">/</li>
@@ -52,7 +52,7 @@ const sections = [
 
     <section class="bento-card hero-glow p-6 sm:p-8 reveal">
       <div class="flex flex-wrap items-center gap-2 mb-3">
-        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-paper/5 border border-paper/15 text-[#ecdad4]">
+        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-paper/5 border border-paper/15 text-[#381016]">
           {project.category}
         </span>
         {project.metric && (
@@ -60,15 +60,15 @@ const sections = [
             {project.metric}
           </span>
         )}
-        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-paper/5 border border-paper/10 text-[#d2b9b2]">
+        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-paper/5 border border-paper/10 text-[#5a2b31]">
           {project.year} · {project.status}
         </span>
       </div>
 
       {project.note && <p class="font-hand text-xl text-ochre mb-0.5">{project.note}</p>}
       <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-paper">{project.title}</h1>
-      <p class="text-sm sm:text-base text-[#e3cdc6] mt-3 max-w-3xl leading-relaxed">{project.summary}</p>
-      {project.team && <p class="text-xs font-mono text-[#b2938c] mt-2">{project.team}</p>}
+      <p class="text-sm sm:text-base text-[#4a1c23] mt-3 max-w-3xl leading-relaxed">{project.summary}</p>
+      {project.team && <p class="text-xs font-mono text-[#744549] mt-2">{project.team}</p>}
 
       <div class="flex flex-wrap gap-3 mt-5">
         {project.repo && (
@@ -76,7 +76,7 @@ const sections = [
             href={project.repo}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-ochre hover:bg-[#fbd0ce] text-[#2b070c] border border-[#420810] shadow-[3px_3px_0_rgba(112,2,15,0.85)] transition-transform hover:-translate-y-0.5"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-ochre hover:bg-[#fbd0ce] text-[#2b070c] border border-rosewood/20 shadow-[3px_3px_0_rgba(112,2,15,0.85)] transition-transform hover:-translate-y-0.5"
           >
             Ver repositorio en GitHub ↗
           </a>
@@ -95,7 +95,7 @@ const sections = [
       {sections.map((s) => (
         <a
           href={`#${s.id}`}
-          class="px-3 py-1.5 rounded-lg text-xs font-mono bg-paper/[0.04] border border-paper/12 text-[#ecdad4]"
+          class="px-3 py-1.5 rounded-lg text-xs font-mono bg-paper/[0.04] border border-paper/12 text-[#381016]"
         >
           {s.label}
         </a>
@@ -105,7 +105,7 @@ const sections = [
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <aside class="hidden lg:block lg:col-span-3 lg:sticky lg:top-6 space-y-4">
         <nav aria-label="Contenido de esta página" class="bento-card p-5 space-y-1">
-          <p class="text-[11px] font-mono uppercase tracking-wider text-[#b2938c] mb-3">En esta página</p>
+          <p class="text-[11px] font-mono uppercase tracking-wider text-[#744549] mb-3">En esta página</p>
           {sections.map((s, idx) => (
             <a
               href={`#${s.id}`}
@@ -113,7 +113,7 @@ const sections = [
               class={`block pl-3 py-1.5 text-sm border-l-2 transition-colors ${
                 idx === 0
                   ? 'border-ochre text-ochre font-medium'
-                  : 'border-paper/12 text-[#b2938c] hover:text-paper hover:border-paper/35'
+                  : 'border-paper/12 text-[#744549] hover:text-paper hover:border-paper/35'
               }`}
             >
               {s.label}
@@ -122,9 +122,9 @@ const sections = [
         </nav>
 
         <div class="bento-card p-5 space-y-2 text-xs font-mono">
-          <p class="text-[#b2938c]">Año</p>
+          <p class="text-[#744549]">Año</p>
           <p class="text-paper mb-2">{project.year}</p>
-          <p class="text-[#b2938c]">Estado</p>
+          <p class="text-[#744549]">Estado</p>
           <p class="text-paper">{project.status}</p>
         </div>
       </aside>
@@ -135,17 +135,17 @@ const sections = [
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="bento-card p-6">
               <h3 class="text-sm font-semibold text-crimson mb-2">El problema</h3>
-              <p class="text-sm text-[#e3cdc6] leading-relaxed">{project.problem}</p>
+              <p class="text-sm text-[#4a1c23] leading-relaxed">{project.problem}</p>
             </div>
             <div class="bento-card p-6">
               <h3 class="text-sm font-semibold text-ochre mb-2">La solución</h3>
-              <p class="text-sm text-[#e3cdc6] leading-relaxed">{project.solution}</p>
+              <p class="text-sm text-[#4a1c23] leading-relaxed">{project.solution}</p>
             </div>
           </div>
 
           <div class="bento-card p-6">
             <h3 class="text-sm font-semibold text-paper mb-3">Resultados y puntos clave</h3>
-            <ul class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm text-[#e3cdc6]">
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm text-[#4a1c23]">
               {project.highlights.map((h) => (
                 <li class="flex items-start gap-2.5 p-3 rounded-xl bg-paper/[0.025] border border-paper/10">
                   <span class="mt-2 w-1.5 h-1.5 rounded-full bg-ochre shrink-0"></span>
@@ -164,7 +164,7 @@ const sections = [
                 <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-crimson/15 text-paper border border-crimson/40 shrink-0">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <span class="text-sm text-[#ecdad4] leading-snug">{node}</span>
+                <span class="text-sm text-[#381016] leading-snug">{node}</span>
               </div>
             ))}
           </div>
@@ -175,7 +175,7 @@ const sections = [
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {stackGroups.map((g) => (
               <div class="bento-card p-6">
-                <h3 class="text-xs font-mono uppercase tracking-wider text-[#b2938c] mb-3">{g.label}</h3>
+                <h3 class="text-xs font-mono uppercase tracking-wider text-[#744549] mb-3">{g.label}</h3>
                 <div class="flex flex-wrap gap-2">
                   {g.items?.map((item) => (
                     <span class="px-3 py-1 rounded-lg text-xs font-mono bg-paper/5 border border-paper/10 text-paper">
@@ -199,11 +199,11 @@ const sections = [
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
           <a href={`/proyectos/${prevProject.slug}`} data-astro-prefetch class="bento-card bento-link p-5 group">
-            <span class="text-xs font-mono text-[#b2938c]">← Anterior</span>
+            <span class="text-xs font-mono text-[#744549]">← Anterior</span>
             <p class="text-base font-bold text-paper group-hover:text-ochre mt-1">{prevProject.title}</p>
           </a>
           <a href={`/proyectos/${nextProject.slug}`} data-astro-prefetch class="bento-card bento-link p-5 text-right group">
-            <span class="text-xs font-mono text-[#b2938c]">Siguiente →</span>
+            <span class="text-xs font-mono text-[#744549]">Siguiente →</span>
             <p class="text-base font-bold text-paper group-hover:text-ochre mt-1">{nextProject.title}</p>
           </a>
         </div>
@@ -235,7 +235,7 @@ const sections = [
           a.classList.toggle('text-ochre', active);
           a.classList.toggle('font-medium', active);
           a.classList.toggle('border-paper/12', !active);
-          a.classList.toggle('text-[#b2938c]', !active);
+          a.classList.toggle('text-[#744549]', !active);
         });
       };
 

@@ -7,7 +7,7 @@ import { personalInfo, aiWorkflow, stackDetails } from '../data';
 <Layout title="Sobre mí — Flavio García Herrera">
   <Navbar />
   <main id="contenido" class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 space-y-6 pb-6">
-    <nav aria-label="Ruta de navegación" class="text-xs font-mono text-[#b2938c]">
+    <nav aria-label="Ruta de navegación" class="text-xs font-mono text-[#744549]">
       <ol class="flex flex-wrap items-center gap-2">
         <li><a href="/" data-astro-prefetch class="hover:text-paper transition-colors">Inicio</a></li>
         <li aria-hidden="true">/</li>
@@ -16,7 +16,7 @@ import { personalInfo, aiWorkflow, stackDetails } from '../data';
     </nav>
 
     <section class="bento-card hero-glow p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8 md:gap-12 reveal">
-      <AvatarSticker
+      <AvatarSticker defaultMode="foto"
         client:load
         name={personalInfo.name}
         avatarSrc={personalInfo.avatar}
@@ -27,10 +27,10 @@ import { personalInfo, aiWorkflow, stackDetails } from '../data';
         <p class="font-hand text-xl text-ochre">un poco más sobre mí</p>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-paper">{personalInfo.name}</h1>
         <p class="font-mono text-xs sm:text-sm text-ochre">{personalInfo.education}</p>
-        <p class="text-sm sm:text-base text-[#e3cdc6] leading-relaxed max-w-2xl mx-auto md:mx-0">{personalInfo.bio}</p>
+        <p class="text-sm sm:text-base text-[#4a1c23] leading-relaxed max-w-2xl mx-auto md:mx-0">{personalInfo.bio}</p>
         <div class="flex flex-wrap justify-center md:justify-start gap-2 pt-1">
           {personalInfo.languages.map((lang) => (
-            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-paper/5 border border-paper/12 text-[#ecdad4]">{lang}</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-paper/5 border border-paper/12 text-[#381016]">{lang}</span>
           ))}
         </div>
       </div>
@@ -40,7 +40,7 @@ import { personalInfo, aiWorkflow, stackDetails } from '../data';
       <div>
         <p class="font-mono text-[11px] text-crimson mb-1">metodología</p>
         <h2 class="text-xl font-bold text-paper mb-1.5">Cómo programo con Agentes de IA</h2>
-        <p class="text-sm text-[#d2b9b2] max-w-2xl leading-relaxed">
+        <p class="text-sm text-[#5a2b31] max-w-2xl leading-relaxed">
           Uso agentes de IA como multiplicador dentro de un flujo disciplinado: arquitectura definida primero, validación local estricta y entregas modulares.
         </p>
       </div>
@@ -49,7 +49,7 @@ import { personalInfo, aiWorkflow, stackDetails } from '../data';
           <div class="p-4 rounded-xl border border-paper/10 bg-paper/[0.025] space-y-2">
             <span class="font-mono text-xs text-ochre">{w.step}</span>
             <h3 class="text-sm font-bold text-paper">{w.title}</h3>
-            <p class="text-xs sm:text-sm text-[#d2b9b2] leading-relaxed">{w.desc}</p>
+            <p class="text-xs sm:text-sm text-[#5a2b31] leading-relaxed">{w.desc}</p>
           </div>
         ))}
       </div>
@@ -60,11 +60,11 @@ import { personalInfo, aiWorkflow, stackDetails } from '../data';
         <div class="bento-card p-6 flex flex-col justify-between gap-4">
           <div class="space-y-3">
             <h2 class="text-base font-bold text-paper">{group.title}</h2>
-            <p class="text-xs sm:text-sm text-[#d2b9b2] leading-relaxed">{group.note}</p>
+            <p class="text-xs sm:text-sm text-[#5a2b31] leading-relaxed">{group.note}</p>
           </div>
           <div class="flex flex-wrap gap-1.5 pt-2">
             {group.items.map((t) => (
-              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-paper/5 border border-paper/10 text-[#ecdad4]">{t}</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-paper/5 border border-paper/10 text-[#381016]">{t}</span>
             ))}
           </div>
         </div>
@@ -74,12 +74,12 @@ import { personalInfo, aiWorkflow, stackDetails } from '../data';
     <section class="bento-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
         <h2 class="text-xl font-bold text-paper mb-1">¿Quieres ver esto aplicado en código?</h2>
-        <p class="text-sm text-[#d2b9b2] max-w-2xl">
+        <p class="text-sm text-[#5a2b31] max-w-2xl">
           Revisa los casos de estudio con su arquitectura modular, decisiones técnicas y repositorios.
         </p>
       </div>
       <div class="flex flex-wrap gap-3 shrink-0">
-        <a href="/proyectos" data-astro-prefetch class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-ochre hover:bg-[#fbd0ce] text-[#2b070c] border border-[#420810] shadow-[3px_3px_0_rgba(112,2,15,0.85)] transition-colors">
+        <a href="/proyectos" data-astro-prefetch class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-ochre hover:bg-[#fbd0ce] text-[#2b070c] border border-rosewood/20 shadow-[3px_3px_0_rgba(112,2,15,0.85)] transition-colors">
           Ver proyectos →
         </a>
         <a href="/contacto" data-astro-prefetch class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-paper/5 hover:bg-paper/10 border border-paper/15 text-paper transition-colors">

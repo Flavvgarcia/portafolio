@@ -3,7 +3,7 @@ import { personalInfo } from '../data';
 import AvatarSticker from './AvatarSticker';
 ---
 <section class="bento-card hero-glow p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8 md:gap-12 reveal relative overflow-hidden">
-  <span aria-hidden="true" class="absolute top-3 left-4 font-mono text-[10px] text-paper/30">+ cuaderno / v2026</span>
+  <span aria-hidden="true" class="absolute top-3 left-4 font-mono text-[10px] text-[#7d3b42]">+ cuaderno / v2026</span>
   <span aria-hidden="true" class="absolute bottom-3 right-4 font-mono text-[10px] text-paper/30">{personalInfo.coords}</span>
 
   <AvatarSticker
@@ -20,10 +20,10 @@ import AvatarSticker from './AvatarSticker';
     <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-paper leading-[1.08]">
       {personalInfo.name}
     </h1>
-    <p class="font-mono text-xs sm:text-sm text-[#d2b9b2] mt-2.5 mb-4">
+    <p class="font-mono text-xs sm:text-sm text-[#5a2b31] mt-2.5 mb-4">
       {personalInfo.title}
     </p>
-    <p class="text-sm sm:text-[15px] text-[#e3cdc6] leading-relaxed max-w-xl mx-auto md:mx-0 mb-6">
+    <p class="text-sm sm:text-[15px] text-[#4a1c23] leading-relaxed max-w-xl mx-auto md:mx-0 mb-6">
       {personalInfo.bio}
     </p>
 
@@ -31,7 +31,7 @@ import AvatarSticker from './AvatarSticker';
       <a
         href="/proyectos"
         data-astro-prefetch
-        class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-ochre hover:bg-[#fbd0ce] text-[#2b070c] border border-[#420810] shadow-[3px_3px_0_rgba(112,2,15,0.85)] transition-transform hover:-translate-y-0.5"
+        class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-ochre hover:bg-[#fbd0ce] text-[#2b070c] border border-rosewood/20 shadow-[3px_3px_0_rgba(112,2,15,0.85)] transition-transform hover:-translate-y-0.5"
       >
         Ver proyectos →
       </a>
@@ -44,7 +44,7 @@ import AvatarSticker from './AvatarSticker';
       <a
         href="/sobre-mi"
         data-astro-prefetch
-        class="px-2 py-2 text-xs sm:text-sm font-medium text-[#d2b9b2] hover:text-ochre underline underline-offset-4 decoration-paper/25 transition-colors"
+        class="px-2 py-2 text-xs sm:text-sm font-medium text-[#5a2b31] hover:text-ochre underline underline-offset-4 decoration-paper/25 transition-colors"
       >
         Sobre mí
       </a>
@@ -52,7 +52,7 @@ import AvatarSticker from './AvatarSticker';
   </div>
 
   <img
-    src="/logo-blanco.png"
+    src="/logo-guinda.png"
     alt=""
     aria-hidden="true"
     width="340"

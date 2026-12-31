@@ -7,7 +7,7 @@ import { personalInfo } from '../data';
       <a
         href="/"
         aria-label="Volver al inicio"
-        class="group relative inline-flex items-center justify-center w-24 h-24 rounded-full bg-paper border-2 border-rosewood shadow-[4px_4px_0_rgba(112,2,15,0.85)] -rotate-3 transition-transform duration-300 hover:rotate-0 shrink-0"
+        class="group relative inline-flex items-center justify-center w-24 h-24 rounded-full bg-rosewood border-2 border-rosewood shadow-[4px_4px_0_rgba(112,2,15,0.85)] -rotate-3 transition-transform duration-300 hover:rotate-0 shrink-0"
       >
         <svg
           viewBox="0 0 120 120"
@@ -45,7 +45,7 @@ import { personalInfo } from '../data';
     </div>
     <p class="font-hand text-xl text-ochre -rotate-1">gracias por pasar</p>
   </div>
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#b2938c]">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#744549]">
     <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
       <span class="font-hand text-lg text-ochre leading-none">Hecho en Morelia</span>
       <span aria-hidden="true">·</span>
@@ -55,12 +55,12 @@ import { personalInfo } from '../data';
       <button
         id="replay-skeleton-btn"
         type="button"
-        class="text-[#d2b9b2] hover:text-ochre transition-colors cursor-pointer underline underline-offset-4 decoration-paper/20"
+        class="text-[#5a2b31] hover:text-ochre transition-colors cursor-pointer underline underline-offset-4 decoration-paper/20"
       >
         Repetir carga
       </button>
-      <a href="/proyectos" data-astro-prefetch class="hover:text-paper transition-colors">Proyectos</a>
       <a href="/sobre-mi" data-astro-prefetch class="hover:text-paper transition-colors">Sobre mí</a>
+      <a href="/proyectos" data-astro-prefetch class="hover:text-paper transition-colors">Proyectos</a>
       <a href="/contacto" data-astro-prefetch class="hover:text-paper transition-colors">Contacto</a>
       <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" class="hover:text-paper transition-colors">GitHub ↗</a>
     </div>

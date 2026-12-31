@@ -25,7 +25,7 @@ export default function ImageGallery({ title, screenshots }: Props) {
             key={src}
             type="button"
             onClick={() => setActive(src)}
-            className="overflow-hidden rounded-xl border border-white/10 bg-black hover:border-amber-300/45 transition-colors cursor-zoom-in"
+            className="overflow-hidden rounded-xl border border-white/10 bg-black hover:border-ochre/45 transition-colors cursor-zoom-in"
             aria-label={`Ampliar captura ${idx + 1} de ${title}`}
           >
             <img src={src} alt={`Captura ${idx + 1} de ${title}`} className="w-full h-56 object-cover" loading="lazy" />

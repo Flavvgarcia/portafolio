@@ -30,8 +30,8 @@ export default function CopyEmailButton({ email, compact = false }: Props) {
       aria-live="polite"
       className={
         compact
-          ? 'shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium border border-white/15 bg-white/5 hover:bg-white/10 text-stone-200 transition-colors cursor-pointer'
-          : 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium border border-white/15 bg-white/5 hover:bg-white/10 text-stone-100 transition-colors cursor-pointer'
+          ? 'shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium border border-rosewood/20 bg-[#f4e8dc] hover:bg-[#eadace] text-[#2b0a10] transition-colors cursor-pointer'
+          : 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium border border-rosewood/20 bg-[#f4e8dc] hover:bg-[#eadace] text-[#2b0a10] transition-colors cursor-pointer'
       }
       aria-label="Copiar correo electrónico"
     >

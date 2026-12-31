@@ -19,7 +19,7 @@ export default function LiveClock() {
   }, []);
 
   return (
-    <span className="font-mono tabular-nums text-amber-200">
+    <span className="font-mono tabular-nums text-ochre">
       {time ? `${time} CST` : 'CST (UTC-6)'}
     </span>
   );
