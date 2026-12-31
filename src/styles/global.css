@@ -324,28 +324,53 @@ a:has(.exlibris-ring) { background-color: #fcf6f0 !important; }
 .dark-console {
   background-color: #fcf7f2 !important;
   background-image: linear-gradient(180deg, #fdfaf6 0%, #f5ebe1 100%) !important;
-  border: 1.5px solid rgba(112, 2, 15, 0.28) !important;
+  border: 1px solid rgba(112, 2, 15, 0.24) !important;
   border-radius: 1rem !important;
-  box-shadow: 0 10px 26px -18px rgba(112, 2, 15, 0.28) !important;
   color: #2b0a10 !important;
 }
 [data-dev-terminal] > div:first-child,
 .dark-console > div:first-child {
   background-color: #f3e5da !important;
   border-bottom: 1px solid rgba(112, 2, 15, 0.16) !important;
-  color: #5a2b31 !important;
+  color: #2b0a10 !important;
+}
+[data-dev-terminal] :is(form, label, div):has(> input),
+.dark-console :is(form, label, div):has(> input) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  background-color: #f7efe7 !important;
+  border: 1px solid rgba(112, 2, 15, 0.22) !important;
+  border-radius: 0.7rem !important;
+  padding: 0.45rem 0.75rem !important;
+  margin-top: 0.5rem !important;
+}
+[data-dev-terminal] :is(form, label, div):has(> input):focus-within,
+.dark-console :is(form, label, div):has(> input):focus-within {
+  background-color: #fcf7f2 !important;
+  border-color: #70020f !important;
+  box-shadow: 0 0 0 2px rgba(112, 2, 15, 0.14) !important;
 }
 [data-dev-terminal] input,
 .dark-console input {
-  background-color: #ffffff !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 0 !important;
   color: #2b0a10 !important;
-  border-color: rgba(112, 2, 15, 0.22) !important;
+}
+[data-dev-terminal] input::placeholder,
+.dark-console input::placeholder {
+  color: rgba(112, 2, 15, 0.55) !important;
 }
 [data-dev-terminal] button,
 .dark-console button {
   background-color: #f4e8dc !important;
   color: #2b0a10 !important;
   border: 1px solid rgba(112, 2, 15, 0.22) !important;
+  border-radius: 0.55rem !important;
 }
 [data-dev-terminal] button:hover,
 .dark-console button:hover {
