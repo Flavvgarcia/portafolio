@@ -2,7 +2,7 @@
 import { personalInfo } from '../data';
 import AvatarSticker from './AvatarSticker';
 ---
-<section class="bento-card hero-glow p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8 md:gap-12 reveal">
+<section class="bento-card hero-glow p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8 md:gap-12 reveal relative overflow-hidden">
   <span aria-hidden="true" class="absolute top-3 left-4 font-mono text-[10px] text-paper/30">+ cuaderno / v2026</span>
   <span aria-hidden="true" class="absolute bottom-3 right-4 font-mono text-[10px] text-paper/30">{personalInfo.coords}</span>
 
@@ -50,4 +50,14 @@ import AvatarSticker from './AvatarSticker';
       </a>
     </div>
   </div>
+
+  <img
+    src="/logo-blanco.png"
+    alt=""
+    aria-hidden="true"
+    width="340"
+    height="340"
+    decoding="async"
+    class="hero-watermark hidden md:block absolute -right-10 -bottom-14 w-72 h-72 object-contain"
+  />
 </section>

@@ -2,6 +2,49 @@
 import { personalInfo } from '../data';
 ---
 <footer class="w-full max-w-[1160px] mx-auto px-4 sm:px-6 pt-6 pb-10 mt-8 border-t border-dashed border-paper/15">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-6 mb-6 border-b border-dashed border-crimson/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-4">
+      <a
+        href="/"
+        aria-label="Volver al inicio"
+        class="group relative inline-flex items-center justify-center w-24 h-24 rounded-full bg-paper border-2 border-rosewood shadow-[4px_4px_0_rgba(112,2,15,0.85)] -rotate-3 transition-transform duration-300 hover:rotate-0 shrink-0"
+      >
+        <svg
+          viewBox="0 0 120 120"
+          class="exlibris-ring absolute inset-0 w-full h-full text-rosewood"
+          aria-hidden="true"
+        >
+          <defs>
+            <path
+              id="exlibris-circle"
+              d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
+            />
+          </defs>
+          <text fill="currentColor" font-size="8.6" font-weight="600" letter-spacing="2.2" class="font-mono uppercase">
+            <textPath href="#exlibris-circle" startOffset="0%">
+              FLAVIO GARCÍA · MORELIA · 2026 ·
+            </textPath>
+          </text>
+        </svg>
+        <span class="w-14 h-14 rounded-full border border-rosewood/20 flex items-center justify-center">
+          <img
+            src="/logo-guinda.png"
+            alt="Sello personal de Flavio García Herrera"
+            width="44"
+            height="44"
+            loading="lazy"
+            decoding="async"
+            class="w-11 h-11 object-contain transition-transform duration-300 group-hover:scale-105"
+          />
+        </span>
+      </a>
+      <div class="text-center sm:text-left">
+        <p class="font-display font-semibold text-paper text-sm sm:text-base">Flavio García Herrera</p>
+        <p class="font-mono text-xs text-paper/60 mt-0.5">Ingeniería en Sistemas · Morelia, Mich.</p>
+      </div>
+    </div>
+    <p class="font-hand text-xl text-ochre -rotate-1">gracias por pasar</p>
+  </div>
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#b2938c]">
     <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
       <span class="font-hand text-lg text-ochre leading-none">Hecho en Morelia</span>

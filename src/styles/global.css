@@ -302,8 +302,40 @@
     transition: width 0.28s ease, opacity 0.22s ease;
     pointer-events: none;
   }
+
+  /* Sello de marca en Navbar con efecto de inversión táctil */
+  .brand-stamp {
+    box-shadow: 2px 2px 0 0 rgba(112, 2, 15, 0.85);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.24s ease,
+      border-color 0.24s ease,
+      box-shadow 0.24s ease;
+  }
+
+  .group:hover .brand-stamp {
+    transform: rotate(-6deg) scale(1.06);
+    box-shadow: 3px 3px 0 0 rgba(247, 181, 179, 0.45);
+  }
+
+  .exlibris-ring {
+    animation: exlibrisSpin 26s linear infinite;
+    transform-origin: center;
+  }
+
+  /* Marca de agua sutil del retrato en la portada */
+  .hero-watermark {
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.05;
+    transform: rotate(7deg);
+    filter: drop-shadow(0 0 24px rgba(112, 2, 15, 0.45));
+  }
 }
 
+@keyframes exlibrisSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
