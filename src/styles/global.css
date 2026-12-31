@@ -326,33 +326,36 @@ a:has(.exlibris-ring) { background-color: #fcf6f0 !important; }
   --color-ink: #fcf7f2;
   background-color: #fcf7f2 !important;
   background-image: linear-gradient(180deg, #fdfaf6 0%, #f5ebe1 100%) !important;
-  border: 1.5px solid #70020f !important;
-  box-shadow: 4px 4px 0 0 rgba(112, 2, 15, 0.85) !important;
+  border: 1px solid rgba(112, 2, 15, 0.24) !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 10px 26px -18px rgba(112, 2, 15, 0.28) !important;
   color: #2b0a10 !important;
 }
 [data-dev-terminal] > div:first-child,
 .dark-console > div:first-child {
   background-color: #f3e5da !important;
-  border-bottom: 1px solid rgba(112, 2, 15, 0.2) !important;
+  border-bottom: 1px solid rgba(112, 2, 15, 0.16) !important;
+  color: #5a2b31 !important;
 }
-[data-dev-terminal] > div:not(:first-child),
-.dark-console > div:not(:first-child) {
+[data-dev-terminal] :is(pre, code, output),
+.dark-console :is(pre, code, output) {
   background-color: transparent !important;
+  color: #2b0a10 !important;
 }
 [data-dev-terminal] :is(form, div, label):has(> input),
 .dark-console :is(form, div, label):has(> input) {
   background-color: #ffffff !important;
-  border: 1px solid rgba(112, 2, 15, 0.26) !important;
-  border-radius: 0.6rem !important;
+  border: 1px solid rgba(112, 2, 15, 0.24) !important;
+  border-radius: 0.65rem !important;
 }
 [data-dev-terminal] :is(form, div, label):has(> input):focus-within,
 .dark-console :is(form, div, label):has(> input):focus-within {
   border-color: #70020f !important;
-  box-shadow: 0 0 0 3px rgba(247, 181, 179, 0.38) !important;
+  box-shadow: 0 0 0 3px rgba(247, 181, 179, 0.35) !important;
 }
 [data-dev-terminal] input,
 .dark-console input {
-  background: transparent !important;
+  background-color: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
   outline: none !important;
@@ -365,7 +368,7 @@ a:has(.exlibris-ring) { background-color: #fcf6f0 !important; }
 [data-dev-terminal] button,
 .dark-console button {
   background-color: #f4e8dc !important;
-  border: 1px solid rgba(112, 2, 15, 0.25) !important;
+  border: 1px solid rgba(112, 2, 15, 0.22) !important;
   color: #2b0a10 !important;
   box-shadow: none !important;
 }
@@ -375,9 +378,7 @@ a:has(.exlibris-ring) { background-color: #fcf6f0 !important; }
   border-color: #70020f !important;
   color: #fcf7f2 !important;
 }
-.hero-watermark {
-  opacity: 0.048 !important;
-}
+.hero-watermark { opacity: 0.048 !important; }
 /* /home-polish-fix */
 @media (prefers-reduced-motion: reduce) {
   html {

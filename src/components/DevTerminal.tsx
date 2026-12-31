@@ -105,7 +105,7 @@ export default function DevTerminal() {
           <span className="w-2.5 h-2.5 rounded-full bg-paper/25"></span>
         </div>
         <span className="text-[11px] font-mono text-[#c7aba4]">flavio@morelia:~</span>
-        <span className="font-hand text-base text-[#70020f] leading-none">pruébala</span>
+        <span className="font-hand text-base text-ochre leading-none">pruébala</span>
       </div>
 
       {/* Salida */}
@@ -119,7 +119,7 @@ export default function DevTerminal() {
         )}
         {history.map((item) => (
           <div key={item.id} className="space-y-1">
-            <p className="text-[#70020f]">
+            <p className="text-ochre">
               <span className="text-crimson">$</span> {item.cmd}
             </p>
             <div className="pl-3 space-y-0.5 text-[#ecdad4]">
